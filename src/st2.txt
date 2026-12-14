@@ -1,0 +1,285 @@
+#st-39 | ST | def | 5 5 5 4 | Hypotéza, alternativa, test
+Def 4.1: Θ₀, Θ₁ ⊂ Θ neprázdné disjunktní; H₀: θ_X ∈ Θ₀ (nulová hypotéza) proti H₁: θ_X ∈ Θ₁ (alternativa). Jednoduchá, obsahuje-li model právě jedno rozdělení splňující hypotézu, jinak složená.
+Def 4.2: test = testová statistika S(X) a kritický obor C; S(X) ∈ C ⇒ zamítáme H₀ ve prospěch H₁, jinak H₀ nelze zamítnout.
+Testy jsou ekvivalentní, dávají-li s pravděpodobností 1 totéž rozhodnutí.
+
+#st-40 | ST | def | 5 5 5 4 | Hladina, síla, nestranný test
+Def 4.3: test má hladinu α, je-li sup_{θ∈Θ₀} P_θ[S(X) ∈ C] = α (asymptoticky: → α).
+Def 4.4: síla proti alternativě θ ∈ Θ₁: β(θ) = P_θ[S(X) ∈ C].
+Def 4.5: test je (asymptoticky) nestranný, je-li β(θ) ≥ α pro každé θ ∈ Θ₁.
+Síla závisí na α, vzdálenosti alternativy od Θ₀, n a var Xᵢ.
+
+#st-41 | ST | thm | 4 4 5 3 | z-test se známým rozptylem: síla a rozsah výběru
+Model N(μ, σ₀²), H₀: μ = μ₀. S(X) = √n (X̄ₙ − μ₀)/σ₀, C = (−∞, −u_{1−α/2}) ∪ (u_{1−α/2}, ∞).
+Síla proti μ₁ = μ₀ + δ, δ > 0: β(μ₁) ≈ 1 − Φ(u_{1−α/2} − √n δ/σ).
+Pro sílu aspoň β: n ≥ (u_{1−α/2} + u_β)² σ²/δ².
+
+#st-42 | ST | tf | 5 5 5 4 | Nezamítnutí H₀
+? Test nezamítl H₀ ⇒ H₀ je prokázána.
+! N
+Nezamítnutí jen znamená, že data nejsou dostatečně v rozporu s H₀. Pravděpodobnost chyby, když H₀ neplatí, není shora omezena a může být velká. H₀ lze vyvrátit, nikdy potvrdit – hypotéza a alternativa vystupují asymetricky.
+
+#st-43 | ST | def | 5 5 5 5 | p-hodnota
+Def 4.6: pro pozorovanou hodnotu sₓ a distribuční funkci F₀ testové statistiky za H₀:
+p = 1 − F₀(sₓ) (zamítáme pro velké S); p = F₀(sₓ) (pro malé S); p = 2 min(1 − F₀(sₓ), F₀(sₓ)) (oboustranně).
+Slovy: pravděpodobnost, že bychom za H₀ napozorovali data ve stejném nebo větším rozporu s H₀. Pro složenou H₀ se bere sup přes Θ₀.
+Tvrzení 4.1: zamítání pro p ≤ α dává test na hladině α.
+
+#st-44 | ST | tf | 5 5 5 4 | Interpretace p-hodnoty
+? p-hodnota = pravděpodobnost, že H₀ platí.
+! N
+Tato rozšířená představa je zcela mylná. p-hodnota je pravděpodobnost (za předpokladu H₀) dat stejně nebo více extrémních – podmíněno H₀, ne pravděpodobnost H₀. Měnit hladinu až po zjištění výsledku není legitimní.
+
+#st-45 | ST | thm | 4 4 5 4 | Tvrzení 4.2 (dualita intervalů a testů)
+1. Je-li (C_L(X), C_U(X)) interval spolehlivosti 1 − α pro θ_X, pak test „zamítni H₀: θ_X = θ₀, právě když θ₀ ∉ (C_L, C_U)“ má hladinu α.
+2. Je-li dán test H₀: θ_X = θ na hladině α, pak množina B_X všech θ, pro něž se H₀ nezamítá, splňuje P[B_X ∋ θ_X] = 1 − α (je-li intervalem, jde o interval spolehlivosti).
+
+#st-46 | ST | def | 4 4 5 4 | Věrohodnostní poměr, Waldova a Raova statistika (jednoduchá H₀)
+H₀: θ_X = θ₀.
+λₙ = Lₙ(θ̂ₙ)/Lₙ(θ₀);
+Wₙ = n(θ̂ₙ − θ₀)ᵀ Î ₙ(θ̂ₙ)(θ̂ₙ − θ₀);
+Rₙ = (1/n) Uₙ(θ₀|X)ᵀ Î ₙ⁻¹(θ₀) Uₙ(θ₀|X).
+Î ₙ: konzistentní odhad Fisherovy informace (pozorovaná informace, výběrový rozptyl skóre, nebo I(θ)).
+LR potřebuje θ̂ₙ a ℓₙ; Wald θ̂ₙ a Î ₙ; Rao jen Uₙ a Î ₙ v θ₀ (bez θ̂ₙ).
+
+#st-47 | ST | thm | 4 4 5 4 | Věta 4.3 (asymptotika tří testů)
+Za H₀: θ_X = θ₀ (a R1–R6):
+2 log λₙ = 2(ℓₙ(θ̂ₙ) − ℓₙ(θ₀)) →ᴰ χ²_d, Wₙ →ᴰ χ²_d, Rₙ →ᴰ χ²_d.
+Zamítáme, je-li statistika ≥ χ²_d(1 − α); všechny tři testy mají asymptoticky hladinu α a jsou asymptoticky ekvivalentní.
+V malých výběrech: nejvhodnější LR, méně skórový, nejméně Waldův. Test je nutno zvolit předem – počítat všechny tři a vybrat si porušuje hladinu.
+
+#st-48 | ST | thm | 3 3 4 3 | Lemma 4.4 (inverze blokové matice)
+I = [[I_AA, I_AB], [I_BA, I_BB]] plné hodnosti ⇒
+I^{AA} = I_{AA.B}⁻¹, I^{BB} = I_{BB.A}⁻¹, I^{AB} = −I_{AA.B}⁻¹ I_AB I_BB⁻¹, I^{BA} = −I_{BB.A}⁻¹ I_BA I_AA⁻¹,
+kde I_{AA.B} = I_AA − I_AB I_BB⁻¹ I_BA, I_{BB.A} = I_BB − I_BA I_AA⁻¹ I_AB.
+Důsledek: I_{BB.A}⁻¹ ≥ I_BB⁻¹ – neznalost θ_A zvětšuje asymptotický rozptyl odhadu θ_B (rovnost, je-li I_BA = 0).
+
+#st-49 | ST | thm | 4 4 5 4 | Složené hypotézy: Věta 4.5
+H₀*: θ_A = θ_A0 (prvních m složek), θ_B rušivé. θ̃ₙ = MLE v submodelu (θ̃_A = θ_A0, θ̃_B řeší U_Bn(θ_A0, θ̃_B) = 0).
+λₙ* = Lₙ(θ̂ₙ)/Lₙ(θ̃ₙ); Wₙ* = n(θ̂_An − θ_A0)ᵀ Î_{AA.B}(θ̂ₙ)(θ̂_An − θ_A0); Rₙ* = (1/n) Uₙ(θ̃ₙ)ᵀ Î ₙ⁻¹(θ̃ₙ) Uₙ(θ̃ₙ) = (1/n) U_An(θ̃ₙ)ᵀ Î^{AA}(θ̃ₙ) U_An(θ̃ₙ).
+Za H₀*: 2 log λₙ*, Wₙ*, Rₙ* →ᴰ χ²_m. Počet stupňů volnosti = počet testovaných parametrů.
+
+#st-50 | ST | thm | 3 4 5 3 | Kolmogorovův–Smirnovův test (jednovýběrový)
+Model: všechna spojitá rozdělení. H₀: F_X = F₀ (F₀ plně specifikovaná, bez odhadnutých parametrů).
+Kₙ = sup_x |F̂ₙ(x) − F₀(x)| = max(Kₙ⁺, Kₙ⁻), Kₙ⁺ = max_i (i/n − F₀(X₍ᵢ₎)), Kₙ⁻ = max_i (F₀(X₍ᵢ₎) − (i − 1)/n) – rozdělení za H₀ nezávisí na F₀.
+T5.2: P[√n sup|F̂ₙ − F_X| ≤ y] → 1 − 2Σ_{k≥1} (−1)^{k+1} e^{−2k²y²}.
+Zamítáme pro √n Kₙ ≥ c_α, kde 2Σ (−1)^{k+1} e^{−2k²c_α²} = α.
+Výhoda: univerzalita; nevýhoda: malá síla proti specifickým porušením.
+
+#st-51 | ST | thm | 4 4 5 4 | Jednovýběrový t-test a z-test
+H₀: μ_X = μ₀. Tₙ = √n (X̄ₙ − μ₀)/Sₙ; zamítáme pro |Tₙ| ≥ t_{n−1}(1 − α/2); p = 2(1 − F_{t_{n−1}}(|Tₙ|)).
+t-test: model N(μ, σ²), přesný.
+z-test: model L², táž statistika, asymptotický (Věta 1.4); s kvantilem t_{n−1} má lepší vlastnosti pro konečné n. V praxi obvykle stačí n ≥ 30.
+
+#st-52 | ST | thm | 3 4 5 3 | Jednovýběrový znaménkový test
+Model: spojitá rozdělení; H₀: m_X = m₀ (medián). Yₙ = Σ I_{(0,∞)}(Xᵢ − m₀).
+Věta 5.3: Σ I(Xᵢ > m_X) ∼ Bi(n, 1/2); (1/√n)Σ(I(Xᵢ > m_X) − 1/2) →ᴰ N(0, 1/4).
+Přesný test: zamítni pro Yₙ ≤ c₁ₙ(α) nebo Yₙ ≥ c₂ₙ(α) (binomické kvantily, hladina nejvýše α).
+Asymptotický: |2Yₙ/√n − √n| ≥ u_{1−α/2}.
+
+#st-53 | ST | thm | 3 4 5 3 | Jednovýběrový Wilcoxonův test (signed rank)
+Model: spojitá hustota symetrická kolem δ_X; H₀: δ_X = δ₀ (ekvivalentně medián, resp. střední hodnota je-li v L¹).
+W_S = Σ_{i∈I} Rᵢ: I = indexy s Zᵢ = Xᵢ − δ₀ > 0, Rᵢ = pořadí |Zᵢ| mezi |Z₁|, …, |Zₙ|.
+T5.4: E W_S = n(n + 1)/4, var W_S = n(n + 1)(2n + 1)/24, standardizovaná W_S →ᴰ N(0, 1).
+Zamítáme pro |W_S − n(n+1)/4| / √(n(n+1)(2n+1)/24) ≥ u_{1−α/2}.
+Silnější než znaménkový, ale hladinu dodržuje jen při symetrii.
+
+#st-54 | ST | thm | 2 3 5 2 | Jednovýběrový χ² test na rozptyl
+Model N(μ, σ²); H₀: σ_X² = σ₀². Statistika (n − 1)Sₙ²/σ₀² ∼ χ²_{n−1} za H₀ (Věta 1.3).
+Zamítáme pro ≤ χ²_{n−1}(α/2) nebo ≥ χ²_{n−1}(1 − α/2); p = 2 min(1 − Fₙ(s), Fₙ(s)). Přesný, vyžaduje normalitu.
+
+#st-55 | ST | def | 3 4 5 3 | Párové testy
+Data (X₁, Y₁), …, (Xₙ, Yₙ), Xᵢ a Yᵢ nejsou nezávislé. Vezmeme rozdíly Zᵢ = Xᵢ − Yᵢ a použijeme jednovýběrový test.
+Pozor na interpretaci: E Zᵢ = 0 ⇔ E Xᵢ = E Yᵢ (párový t/z-test testuje rovnost středních hodnot). Nulový medián Zᵢ ale bez dalších předpokladů neznamená rovnost mediánů Xᵢ a Yᵢ; test rozptylu Zᵢ neříká nic o rozdílu rozdělení.
+Párový t-test (Zᵢ normální, přesný), párový z-test (Zᵢ ∈ L², asymptotický): Tₙ = √n (Z̄ₙ − d₀)/S_n^(Z).
+
+#st-56 | ST | thm | 2 3 4 2 | Párový znaménkový a Wilcoxonův test
+Párový znaménkový: H₀: m_Z = 0 ⇔ P[Xᵢ ≤ Yᵢ] = P[Xᵢ ≥ Yᵢ] = 1/2; Yₙ = Σ I(Zᵢ > 0). Stačí vědět, zda je Xᵢ „lepší“ než Yᵢ, není nutné rozdíl vyčíslit.
+Párový Wilcoxon: Zᵢ s konečnou střední hodnotou a hustotou symetrickou kolem δ; testuje H₀: μ_X − μ_Y = δ₀ přes pořadí |Zᵢ − δ₀|.
+Pro rovnost středních hodnot je vhodnější párový z-test (nevyžaduje symetrii).
+
+#st-57 | ST | def | 3 4 4 3 | Dvě formulace dvouvýběrového problému
+1. Dva nezávislé výběry pevných rozsahů n, m.
+2. Jeden výběr (Zⱼ, Gⱼ), j = 1, …, N, Gⱼ ∼ Alt(p_G) určuje skupinu; n, m jsou binomické.
+Metody platí pro obě formulace. Asymptotika ve formulaci 1 vyžaduje n, m → ∞ a n/m → q ∈ (0, ∞).
+
+#st-58 | ST | thm | 2 3 4 3 | Dvouvýběrový Kolmogorovův–Smirnovův test
+H₀: F_X = F_Y (spojitá rozdělení). K_{n,m} = sup_x |F̂_X(x) − F̂_Y(x)|.
+T6.1: P[√(mn/(n + m)) K_{n,m} ≤ x] → 1 − 2Σ (−1)^{k+1} e^{−2k²x²}.
+Zamítáme pro √(mn/(n + m)) K_{n,m} ≥ c_α (stejné c_α jako jednovýběrově).
+
+#st-59 | ST | thm | 4 4 5 4 | Dvouvýběrový t-test
+Model: N(μ_X, σ²), N(μ_Y, σ²) – shodný rozptyl. H₀: μ_X = μ_Y + δ₀.
+S²_{n,m} = ((n − 1)S_X² + (m − 1)S_Y²)/(n + m − 2); T_{n,m} = √(mn/(n + m)) (X̄ₙ − Ȳₘ − δ₀)/S_{n,m}.
+Věta 6.2: T ∼ t_{n+m−2} (s μ_X − μ_Y místo δ₀). Zamítáme pro |T| ≥ t_{n+m−2}(1 − α/2).
+Interval: X̄ₙ − Ȳₘ ∓ S_{n,m} √(1/n + 1/m) t_{n+m−2}(1 − α/2).
+Bez normality platí přibližně; při různých rozptylech neplatí ani asymptoticky.
+
+#st-60 | ST | thm | 4 4 5 4 | Dvouvýběrový z-test (Welch)
+Model: konečné rozptyly (různé povoleny). Z_{n,m} = (X̄ₙ − Ȳₘ − δ₀)/√(S_X²/n + S_Y²/m).
+Věta 6.3: Z →ᴰ N(0, 1) (s μ_X − μ_Y místo δ₀). Zamítáme pro |Z| ≥ u_{1−α/2}; interval X̄ₙ − Ȳₘ ∓ √(S_X²/n + S_Y²/m) u_{1−α/2}.
+Welchův test = tento test s kvantily t-rozdělení s upraveným počtem stupňů volnosti (standard v R, t.test).
+
+#st-61 | ST | thm | 3 4 5 3 | Dvouvýběrový Wilcoxonův test a Mann–Whitney
+Model posunutí: F_X(x) = F_Y(x − δ). W_{n,m} = Σ_{i≤n} Rᵢ (pořadí Xᵢ ve spojeném výběru).
+T6.4: E W = n(m + n + 1)/2, var W = mn(m + n + 1)/12, asymptoticky normální.
+Mann–Whitney: W* = Σᵢ Σⱼ I{Xᵢ < Yⱼ}; T6.5: W + W* = mn + n(n + 1)/2; za H₀ E W* = nm/2, var W* = mn(m + n + 1)/12; testy jsou ekvivalentní.
+W*/nm je nestranný a konzistentní odhad P[Xᵢ < Yⱼ].
+
+#st-62 | ST | tf | 3 4 5 3 | Co testuje dvouvýběrový Wilcoxon
+? Dvouvýběrový Wilcoxon testuje E X = E Y.
+! N
+Mimo model posunutí testuje H₀*: P[Xᵢ < Yⱼ] = 1/2, což obecně není rovnost středních hodnot ani mediánů. Může zamítat při E X = E Y a nezamítat při E X ≠ E Y. Pro střední hodnoty je lepší z-test (Welch).
+
+#st-63 | ST | thm | 2 3 4 2 | Dvouvýběrový F test na rozptyl
+Model: normální výběry; H₀: σ_X² = σ_Y². F_{n,m} = S_X²/S_Y² ∼ F_{n−1, m−1} za H₀ (Věta 1.6).
+Zamítáme pro ≤ F_{n−1,m−1}(α/2) nebo ≥ F_{n−1,m−1}(1 − α/2).
+Interval pro σ_X²/σ_Y²: (S_X²/S_Y²)/F(1 − α/2) až (S_X²/S_Y²)/F(α/2). Přesný, vyžaduje normalitu.
+
+#st-64 | ST | thm | 3 4 5 4 | Binomické rozdělení: Věta 7.1, testy a intervaly
+p̂ₙ = Xₙ/n: (i) np̂ₙ ∼ Bi(n, p_X); (ii) nestranný, var = p_X(1 − p_X)/n; (iii) konzistentní; (iv) √n(p̂ₙ − p_X) →ᴰ N(0, p_X(1 − p_X)); (v) √n (p̂ₙ − p_X)/√(p̂ₙ(1 − p̂ₙ)) →ᴰ N(0, 1).
+Pozn.: P[Zₙ = ∞] > 0 a E|Zₙ| = ∞ pro každé n, přesto Zₙ →ᴰ N(0, 1).
+Asymptotický test: √n |p̂ₙ − p₀|/√(p̂ₙ(1 − p̂ₙ)) ≥ u_{1−α/2}. Přesný test přes binomické kvantily (hladina nejvýše α).
+
+#st-65 | ST | thm | 3 4 5 5 | Šance a logit: Věta 7.2
+Šance p/(1 − p); log-šance θ_X = log(p_X/(1 − p_X)), inverze p = e^θ/(1 + e^θ).
+θ̂ₙ = log(p̂ₙ/(1 − p̂ₙ)) je konzistentní (ne nestranný).
+Věta 7.2: (i) √n(θ̂ₙ − θ_X) →ᴰ N(0, 1/p_X + 1/(1 − p_X)); (ii) √(Xₙ(n − Xₙ)/n)(θ̂ₙ − θ_X) →ᴰ N(0, 1).
+Dₙ = √(n/(Xₙ(n − Xₙ))): interval θ̂ₙ ∓ u_{1−α/2}Dₙ, zpětná transformace dá interval pro p_X uvnitř (0, 1); konvergence k normalitě je rychlejší než u p̂ₙ.
+
+#st-66 | ST | def | 3 4 4 3 | Multinomické rozdělení
+Def 7.1: X ∼ Mult_K(n, p_X), p_k > 0, Σ p_k = 1:
+P[X = x] = n!/(x₁!⋯x_K!) p₁^{x₁}⋯p_K^{x_K} pro Σ x_k = n, x_k ≥ 0.
+V7.3: součet n nezávislých Mult_K(1, p_X) je Mult_K(n, p_X).
+V7.4: X_k ∼ Bi(n, p_k); E X_k = np_k, var X_k = np_k(1 − p_k); cov(Xⱼ, X_k) = −npⱼp_k; var X = n(diag(p_X) − p_X^{⊗2}) – singulární, hodnost K − 1.
+
+#st-67 | ST | thm | 4 4 5 3 | Věta 7.5 a χ² test dobré shody
+Zₙ = (1/√n) diag(√p_X)⁻¹(X − np_X) →ᴰ N_K(0, I_K − √p_X^{⊗2}) (idempotentní, hodnost K − 1);
+Zₙᵀ Zₙ = Σ (X_k − np_k)²/(np_k) →ᴰ χ²_{K−1}.
+Test H₀: p_X = p⁰: zamítni pro Σ (X_k − np_k⁰)²/(np_k⁰) ≥ χ²_{K−1}(1 − α).
+Orientačně potřeba np_k⁰ > 5 ve všech kategoriích. Pro K = 2 jde o čtverec testu pro binomický parametr.
+
+#st-68 | ST | thm | 3 4 5 3 | Věta 7.6 (χ² test s odhadnutými parametry)
+Model F₀: X ∼ Mult_K(n, p(θ_X)), θ_X ∈ Θ ⊂ ℝᵈ, d < K, p(θ)ᵀ1 = 1, ṗ(θ) plné hodnosti d; θ̂ₙ MLE (řeší ṗ(θ̂)ᵀ D_θ̂⁻¹ X = 0).
+Σ (X_k − np_k(θ̂ₙ))²/(np_k(θ̂ₙ)) →ᴰ χ²_{K−d−1}.
+Za každý odhadnutý parametr se ztrácí jeden stupeň volnosti.
+Příklad: Hardy–Weinberg p(θ) = (θ², 2θ(1 − θ), (1 − θ)²), K = 3, d = 1 ⇒ χ²₁.
+
+#st-69 | ST | thm | 4 4 5 5 | Dvě binomická rizika: rozdíl, relativní riziko, poměr šancí
+X₁ ∼ Bi(n, p₁), X₂ ∼ Bi(m, p₂) nezávislé.
+Rozdíl rizik d = p₁ − p₂: (d̂ − d)/√(p̂₁(1 − p̂₁)/n + p̂₂(1 − p̂₂)/m) →ᴰ N(0, 1).
+Relativní riziko r = p₁/p₂: (log r̂ − log r)/√((1 − p̂₁)/(np̂₁) + (1 − p̂₂)/(mp̂₂)) →ᴰ N(0, 1).
+Poměr šancí o = p₁(1 − p₂)/(p₂(1 − p₁)), V̂_o = 1/X₁ + 1/(n − X₁) + 1/X₂ + 1/(m − X₂): (log ô − log o)/√V̂_o →ᴰ N(0, 1).
+Rizika jsou totožná ⇔ d = 0 ⇔ r = 1 ⇔ o = 1.
+
+#st-70 | ST | thm | 4 4 5 4 | Kontingenční tabulky: χ² test nezávislosti
+X ∈ {1, …, J}, Z ∈ {1, …, K}, n_{jk} četnosti, n ∼ Mult_{JK}(N, p).
+Nezávislost ⇔ p_{jk} = p_{j+}p_{+k} ⇔ p_{j(k)} = p_{j+} pro všechna j, k.
+MLE za H₀: p_{jk}(θ̂) = n_{j+}n_{+k}/N²; očekávané četnosti n_{j+}n_{+k}/N; d = J + K − 2 parametrů.
+χ² = Σⱼ Σ_k (n_{jk} − n_{j+}n_{+k}/N)²/(n_{j+}n_{+k}/N) →ᴰ χ²_{(J−1)(K−1)}.
+Zároveň test shody K multinomických výběrů. Pro 2 × 2 ekvivalentní testu d = 0, r = 1, o = 1; 2 × 2: ô = n₁₁n₂₂/(n₁₂n₂₁) (křížový poměr).
+
+#st-71 | ST | thm | 4 4 5 4 | Analýza rozptylu (jednoduché třídění)
+Model: k nezávislých výběrů z N(μᵢ, σ²) (shodný rozptyl); H₀: μ₁ = ⋯ = μ_k.
+SS_C = ΣΣ(Yᵢⱼ − Ȳ₊₊)², SS_A = Σ nᵢ(Ȳᵢ₊ − Ȳ₊₊)², SS_e = ΣΣ(Yᵢⱼ − Ȳᵢ₊)²; Věta 9.1: SS_C = SS_A + SS_e.
+Věta 9.2: SS_e/σ² ∼ χ²_{n−k} vždy; za H₀ SS_A/σ² ∼ χ²_{k−1}, SS_C/σ² ∼ χ²_{n−1}, SS_A a SS_e nezávislé.
+F_A = (SS_A/(k − 1))/(SS_e/(n − k)) ∼ F_{k−1, n−k} za H₀ (V9.3); zamítáme pro F_A ≥ F_{k−1,n−k}(1 − α).
+Bez H₀: E SS_A/(k − 1) = σ² + Σ nᵢ(μᵢ − μ)²/(k − 1).
+
+#st-72 | ST | brk | 4 4 5 4 | Proč ne všechny dvojice t-testem?
+? Proč porovnání k skupin neděláme t-testy pro všechny dvojice na hladině α?
+Pravděpodobnost, že aspoň jeden z (k choose 2) testů zamítne platnou H₀, je mnohem větší než α (problém mnohonásobného testování). F test ANOVA drží hladinu α pro celou hypotézu.
+Věta 9.4: pro k = 2 je F_A = T² (ANOVA = dvouvýběrový t-test).
+
+#st-73 | ST | thm | 3 4 5 5 | Test korelace: Věta 10.1 a Fisherova Z-transformace
+Dvourozměrné normální rozdělení.
+Věta 10.1: ρ = 0 ⇒ T_ρ = √(n − 2) ρ̂ₙ/√(1 − ρ̂ₙ²) ∼ t_{n−2}; test H₀: ρ = 0 (interval z ní nelze sestrojit).
+Tvrzení 10.2: √(n − 3)(arctgh ρ̂ₙ − arctgh ρ) →ᴰ N(0, 1), arctgh x = ½ log((1 + x)/(1 − x)).
+Test H₀: ρ = ρ₀ přes Zₙ = √(n − 3)(arctgh ρ̂ₙ − arctgh ρ₀); interval tgh(arctgh ρ̂ₙ ∓ u_{1−α/2}/√(n − 3)).
+
+#st-74 | ST | brg | 3 3 3 5 | Změnila se korelace mezi režimy?
+? Jak otestovat, zda se korelace akcií a dluhopisů liší mezi dvěma tržními režimy?
+Fisherova Z-transformace stabilizuje rozptyl: arctgh ρ̂ ≈ N(arctgh ρ, 1/(n − 3)) nezávisle na ρ. Pro dvě nezávislá období:
+Z = (arctgh ρ̂₁ − arctgh ρ̂₂)/√(1/(n₁ − 3) + 1/(n₂ − 3)) ≈ N(0, 1) za H₀: ρ₁ = ρ₂.
+Pozor: předpokládá normalitu a nezávislá pozorování – výnosy s volatility clustering to porušují, interval je pak příliš úzký.
+
+#st-75 | ST | def | 5 5 5 5 | Lineární regresní model
+Def 10.2: Yᵢ = β₁Xᵢ₁ + ⋯ + β_pXᵢ_p + εᵢ, εᵢ nezávislé, E εᵢ = 0, var εᵢ = σ²; maticově Y = Xβ + ε, var ε = σ²Iₙ, X (n × p) plné hodnosti p < n.
+Ekvivalentně E(Yᵢ|Xᵢ) = Xᵢᵀβ, var(Yᵢ|Xᵢ) = σ² (konstantní).
+Yᵢ odezva (závisle proměnná), složky Xᵢ regresory (prediktory, kovariáty); obvykle Xᵢ₁ = 1 (absolutní člen).
+Speciální případy: jen absolutní člen (náhodný výběr), dvě/k skupin (t-test/ANOVA), jednoduchá, kvadratická, po částech lineární/konstantní regrese.
+
+#st-76 | ST | def | 4 4 5 5 | Interpretace regresních koeficientů
+β₁ = E(Yᵢ | Xᵢ = 0).
+β₂ = E(Yᵢ | Xᵢ₂ = x + 1, ostatní pevné) − E(Yᵢ | Xᵢ₂ = x, ostatní pevné): efekt zvýšení Xᵢ₂ o jednotku při konstantních ostatních regresorech (očištěný od jejich vlivu).
+β₂ = 0 neznamená, že Xᵢ₂ nemá vliv – vliv může být zprostředkován ostatními regresory.
+Neplatí, jsou-li ostatní regresory funkcemi Xᵢ₂ (např. kvadratická regrese).
+
+#st-77 | ST | thm | 5 5 5 5 | Metoda nejmenších čtverců
+β̂ = argmin_β Σ (Yᵢ − Xᵢᵀβ)² = argmin (Y − Xβ)ᵀ(Y − Xβ).
+Normální rovnice: (XᵀX)β̂ = XᵀY ⇒ β̂ = (XᵀX)⁻¹XᵀY (X plné hodnosti, funkce konvexní ⇒ globální minimum).
+Ŷ = Xβ̂ = HY, H = X(XᵀX)⁻¹Xᵀ (idempotentní, hodnost p); Iₙ − H idempotentní, hodnost n − p.
+Rezidua u = Y − Ŷ = (Iₙ − H)Y: E u = 0, var u = σ²(Iₙ − H) (závislá, různé rozptyly, singulární). SS_e = uᵀu.
+
+#st-78 | ST | brg | 5 5 5 5 | OLS je ortogonální projekce
+? Jak souvisí metoda nejmenších čtverců s Větou 25 z Kalkulu 3?
+Ŷ = HY je ortogonální projekce Y na uzavřený podprostor M = sloupcový prostor X v Hilbertově prostoru ℝⁿ: minimalizace ‖Y − Xβ‖ = hledání nejbližšího bodu (V25(ii)).
+Rezidua u = (I − H)Y ∈ M^⊥ ⇔ Xᵀu = 0 – to jsou přesně normální rovnice.
+‖Y‖² = ‖HY‖² + ‖(I − H)Y‖² (V25(iv)) je Pythagorova rovnost, z níž pochází rozklad součtů čtverců (SS_C = SS_A + SS_e v ANOVA).
+
+#st-79 | ST | thm | 4 4 5 4 | Věta 10.3 (vlastnosti OLS)
+1. E β̂ = β (nestrannost).
+2. var β̂ = σ²(XᵀX)⁻¹.
+3. Jsou-li (Yᵢ, Xᵢ) i.i.d., je β̂ konzistentní a √n(β̂ − β) →ᴰ N_p(0, σ²(E XᵢXᵢᵀ)⁻¹).
+
+#st-80 | ST | thm | 4 4 5 4 | Věty 10.4 a 10.5 (normální lineární model)
+ε ∼ Nₙ(0, σ²Iₙ):
+10.4: SS_e/σ² ∼ χ²_{n−p}; SS_e/(n − p) je nestranný konzistentní odhad σ² (i bez normality); interval pro σ²: (SS_e/χ²_{n−p}(1 − α/2), SS_e/χ²_{n−p}(α/2)); β̂ a SS_e jsou nezávislé.
+10.5: pro c ∈ ℝᵖ: (cᵀβ̂ − cᵀβ)/√(SS_e/(n − p) · cᵀ(XᵀX)⁻¹c) ∼ t_{n−p}.
+Test H₀: βⱼ = 0: Tⱼ = β̂ⱼ/√(SS_e/(n − p) vⱼ), vⱼ = j-tý diagonální prvek (XᵀX)⁻¹; interval β̂ⱼ ∓ t_{n−p}(1 − α/2)√(SS_e vⱼ/(n − p)).
+Dvouvýběrový t-test je speciální případ (Xᵢ₂ ∈ {0, 1}, c = (0, 1)ᵀ).
+
+#st-81 | ST | thm | 4 4 5 4 | Věta 10.6 (F test vnořených modelů)
+X = (X_A | X_B), β_B ∈ ℝᵈ; H₀: β_B = 0. SS_h = reziduální součet čtverců v modelu jen s X_A (SS_e < SS_h).
+F = ((n − p)/d) · (SS_h − SS_e)/SS_e ∼ F_{d, n−p} za H₀.
+ANOVA F test je speciální případ (indikátory skupin, β_B = (β₂, …, β_k)). Klíčové pro výběr regresorů.
+
+#st-82 | ST | bld | 5 5 5 4 | Jedna regrese, mnoho testů
+? Které testy z předmětu jsou speciálními případy lineárního modelu?
+Model jen s absolutním členem: jednovýběrový t-test (β₁ = μ).
+Indikátor skupiny: dvouvýběrový t-test = t-test pro β₂ (V10.5).
+Indikátory k skupin: ANOVA F test = F test β₂ = ⋯ = β_k = 0 (V10.6), pro k = 2 F = T².
+Jednoduchá regrese: test β₂ = 0 ⇔ test korelace ρ = 0 (V10.1 plyne z V10.5).
+Společný základ: projekce (OLS), SS_e/σ² ∼ χ², nezávislost β̂ a SS_e.
+
+#st-83 | ST | brg | 5 5 4 5 | Nástroje asymptotiky (ze Souhrnu pravděpodobnosti)
+? Které tři nástroje se v předmětu opakovaně používají k odvození asymptotických rozdělení odhadů?
+Věta o spojité transformaci (P.7.3): Yₙ →ᴾ (→ᴰ) Y, g spojitá ⇒ g(Yₙ) →ᴾ (→ᴰ) g(Y).
+Sluckého věta (P.7.6): Yₙ →ᴰ Y, Zₙ →ᴾ c ⇒ Yₙ + Zₙ →ᴰ Y + c, ZₙYₙ →ᴰ cY.
+Δ-metoda (P.7.11): √n(Tₙ − θ) →ᴰ N(0, σ²), g diferencovatelná v θ ⇒ √n(g(Tₙ) − g(θ)) →ᴰ N(0, g′(θ)²σ²).
+Použití: interval pro binomický parametr, logit, relativní riziko, momentová metoda, transformace MLE.
+
+#st-84 | ST | brg | 5 4 5 5 | Centrální limitní věta a Fourierova transformace
+? Proč je CLT (Věta 1.1(iii)) tak důležitá a jak souvisí s Fourierovou transformací z Kalkulu 3?
+CLT dává asymptotickou normalitu průměru pro jakékoli rozdělení s konečným rozptylem – proto fungují z-testy, asymptotické intervaly i normalita MLE (CLT pro skóre).
+Důkaz přes charakteristické funkce φ(t) = E e^{itX} (Fourierova transformace rozdělení): charakteristická funkce standardizovaného průměru → e^{−t²/2} a gaussovka je pevný bod Fourierovy transformace (K3, Tvrzení u V45); jednoznačnost/inverze (V46) určí limitní rozdělení.
+
+#st-85 | ST | brg | 4 4 4 3 | Skóre má nulovou střední hodnotu – proč?
+? Odkud plyne E U(θ_X|Xᵢ) = 0 a co je k tomu potřeba z Kalkulu 2?
+E U = ∫ (∂f/∂θ)/f · f dμ = ∫ ∂f/∂θ dμ = ∂/∂θ ∫ f dμ = ∂/∂θ 1 = 0.
+Prohození derivace a integrálu je podmínka R6 – ověřuje se Větou 3.29 (derivace integrálu závislého na parametru, integrovatelná majoranta derivace). Opakováním dostaneme var U = I(θ).
+
+#st-86 | ST | brg | 4 3 3 5 | Věrohodnostní poměr a Radon–Nikodým
+? Jak souvisí hustota a věrohodnostní poměr s Radonovou–Nikodýmovou větou?
+Hustota f(x|θ) = dP_θ/dμ je Radonova–Nikodýmova derivace rozdělení vzhledem k dominující míře μ (Lebesgueova nebo počítací) – existuje díky P_θ ≪ μ (K2, V3.34).
+Věrohodnostní poměr f(x|θ₁)/f(x|θ₀) = dP_θ₁/dP_θ₀ (je-li P_θ₁ ≪ P_θ₀). Ve financích je stejný objekt dQ/dP – změna míry k rizikově neutrální míře (Girsanov).
+
+#st-87 | ST | brg | 4 4 3 4 | Proč MLE trefuje skutečný parametr
+? Proč platí Tvrzení 3.5 (ℓₙ(θ_X) > ℓₙ(θ) s pravděpodobností → 1)? Jakou roli hraje Jensen?
+(1/n)(ℓₙ(θ) − ℓₙ(θ_X)) →ᴾ E log(f(X|θ)/f(X|θ_X)) (zákon velkých čísel).
+Jensen pro konkávní log: E log(f(X|θ)/f(X|θ_X)) ≤ log E(f(X|θ)/f(X|θ_X)) = log 1 = 0, s rovností jen pro f(·|θ) = f(·|θ_X) (ostrá konkavita + identifikovatelnost). Tj. Kullback–Leiblerova divergence je kladná.
+
+#st-88 | ST | brg | 3 4 4 3 | Korelace v [−1, 1] je Cauchy–Schwarz
+? Proč je výběrový i populační korelační koeficient v [−1, 1]?
+cov(X, Y) = ⟨X − EX, Y − EY⟩ je skalární součin v L²(P) a |⟨x, y⟩| ≤ ‖x‖‖y‖ (Schwarz, K3) dává |cov| ≤ √(var X var Y).
+Pro výběrový koeficient totéž v ℝⁿ pro centrované vektory; ρ̂ = cos úhlu mezi nimi. |ρ| = 1 ⇔ lineární závislost.

@@ -1,0 +1,374 @@
+#k3-01 | K3 | def | 3 5 4 2 | Metrika, metrický prostor
+Nechť X je množina a ρ: X × X → [0, ∞) je funkce splňující
+(i) pro x, y ∈ X je ρ(x, y) = 0 právě tehdy, když x = y,
+(ii) pro x, y ∈ X je ρ(x, y) = ρ(y, x),
+(iii) pro x, y, z ∈ X je ρ(x, z) ≤ ρ(x, y) + ρ(y, z).
+Potom ρ nazýváme metrikou na X a dvojici (X, ρ) metrickým prostorem.
+Příklady: |x − y| na ℝ; eukleidovská a maximová metrika na ℝⁿ; supremová metrika ρ_sup(f, g) = sup_{x∈[a,b]} |f(x) − g(x)| na C([a, b]).
+
+#k3-02 | K3 | def | 2 4 3 1 | Otevřená koule, vnitřní bod, otevřená množina, vnitřek
+Nechť (X, ρ) je metrický prostor, x ∈ X, r > 0. B(x, r) = {y ∈ X : ρ(x, y) < r} je otevřená koule se středem x a poloměrem r.
+x je vnitřním bodem A ⊆ X, pokud existuje r > 0 takové, že B(x, r) ⊆ A.
+A je otevřená, pokud každý bod x ∈ A je jejím vnitřním bodem.
+Vnitřek Int A je množina všech vnitřních bodů A.
+
+#k3-03 | K3 | thm | 2 4 3 1 | Věta 1 (vlastnosti otevřených množin)
+Nechť (X, ρ) je metrický prostor. Pak
+(i) ∅, X jsou otevřené v (X, ρ),
+(ii) sjednocení libovolného systému otevřených množin je otevřená množina,
+(iii) průnik konečně mnoha otevřených množin je otevřená množina.
+
+#k3-04 | K3 | def | 2 5 3 2 | Konvergence v metrickém prostoru, podposloupnost
+Posloupnost {xₙ} prvků z X konverguje k x ∈ X v (X, ρ), pokud limₙ→∞ ρ(xₙ, x) = 0; x je limitou {xₙ}.
+Je-li {nₖ} rostoucí posloupnost přirozených čísel, je {x_{nₖ}} podposloupnost (vybraná posloupnost) {xₙ}.
+Věta 2: {xₙ} má nejvýše jednu limitu; je-li x limitou {xₙ}, je x také limitou každé vybrané posloupnosti.
+Pozn.: konvergence v (C([0,1]), ρ_sup) splývá se stejnoměrnou konvergencí.
+
+#k3-05 | K3 | def | 2 5 3 1 | Uzavřená množina
+Nechť (X, ρ) je metrický prostor, A ⊆ X. A je uzavřená v (X, ρ), pokud platí:
+{xₙ} ⊆ A, xₙ → x v (X, ρ) pro nějaké x ∈ X ⇒ x ∈ A.
+
+#k3-06 | K3 | thm | 2 4 3 1 | Věty 3 a 4 (uzavřené vs. otevřené, vlastnosti uzavřených)
+Věta 3: A je otevřená právě tehdy, když X \ A je uzavřená.
+Věta 4: (i) ∅, X jsou uzavřené, (ii) sjednocení konečně mnoha uzavřených množin je uzavřená množina, (iii) průnik libovolného systému uzavřených množin je uzavřená množina.
+
+#k3-07 | K3 | def | 2 4 3 1 | Uzávěr množiny a Věta 5
+Uzávěr Ā množiny A v (X, ρ) je množina všech limit posloupností z A.
+Věta 5: (i) ∅̄ = ∅, X̄ = X; (ii) A ⊆ B ⇒ Ā ⊆ B̄, speciálně A ⊆ Ā; (iii) (A ∪ B)‾ = Ā ∪ B̄; (iv) Ā je nejmenší uzavřená množina obsahující A.
+
+#k3-08 | K3 | def | 3 5 3 3 | Hustá množina
+A ⊆ X je hustá v (X, ρ), pokud Ā = X.
+Příklady: ℚ je hustá v ℝ; množina všech polynomů na [a, b] je hustá v (C([a, b]), ρ_sup).
+
+#k3-09 | K3 | def | 2 5 3 2 | Spojité zobrazení mezi metrickými prostory
+Nechť (X, ρ), (Y, σ) jsou metrické prostory, f: X → Y. f je spojité, jestliže
+∀x ∈ X ∀ε > 0 ∃δ > 0: je-li y ∈ X, ρ(x, y) < δ, pak σ(f(x), f(y)) < ε.
+
+#k3-10 | K3 | thm | 3 5 4 2 | Věta 6 (charakterizace spojitosti)
+Nechť (X, ρ), (Y, σ) jsou metrické prostory, f: X → Y. Následující tvrzení jsou ekvivalentní:
+(i) f je spojité;
+(ii) pro každou otevřenou G v (Y, σ) je f⁻¹(G) otevřená v (X, ρ);
+(iii) pro každou uzavřenou F v (Y, σ) je f⁻¹(F) uzavřená v (X, ρ);
+(iv) pro každou posloupnost xₙ → x v (X, ρ) platí f(xₙ) → f(x) v (Y, σ).
+
+#k3-11 | K3 | def | 3 5 4 2 | Kompaktní metrický prostor
+(X, ρ) je kompaktní, pokud z každé posloupnosti prvků z X lze vybrat konvergentní podposloupnost.
+K ⊆ X je kompaktní v X, jestliže (K, ρ) je kompaktní, tj. z každé posloupnosti v K lze vybrat podposloupnost konvergentní v X s limitou v K.
+Příklad: [a, b] je kompaktní v ℝ.
+
+#k3-12 | K3 | thm | 3 5 4 2 | Věta 7 (vlastnosti kompaktních prostorů)
+Nechť (X, ρ) je metrický prostor, K ⊆ X.
+(i) Je-li K kompaktní, pak je K uzavřená.
+(ii) Je-li (X, ρ) kompaktní a K uzavřená, pak K je kompaktní.
+(iii) Je-li (X, ρ) kompaktní, (Y, σ) metrický prostor a f: X → Y spojité, pak f(X) je kompaktní v (Y, σ).
+
+#k3-13 | K3 | thm | 3 5 4 2 | Věta 8 (kompaktnost v ℝⁿ)
+K ⊆ ℝⁿ je kompaktní v (ℝⁿ, ρ_eukl) právě tehdy, když je uzavřená a omezená.
+(A je omezená, pokud diam A = sup{ρ(x, y) : x, y ∈ A} < ∞.)
+
+#k3-14 | K3 | brk | 4 5 4 2 | Uzavřená a omezená, ale ne kompaktní
+? Ve ℝⁿ platí: uzavřená + omezená ⇔ kompaktní. Najdi protipříklad v (C([0,1]), ρ_sup).
+A = {f ∈ C([0, 1]) : |f(x)| ≤ 1} je uzavřená a omezená v (C([0, 1]), ρ_sup), ale není kompaktní.
+Intuice: v nekonečné dimenzi má jednotková koule „příliš mnoho směrů“ (např. fₙ(x) = xⁿ nemá stejnoměrně konvergentní podposloupnost, bodová limita je nespojitá). Věta 8 je specifická pro konečnou dimenzi.
+
+#k3-15 | K3 | def | 3 5 4 2 | Cauchyovská posloupnost (Bolzanova–Cauchyova podmínka)
+{xₙ} v (X, ρ) je cauchyovská, pokud
+∀ε > 0 ∃n₀ ∈ ℕ ∀m, n ≥ n₀: ρ(xₘ, xₙ) < ε.
+Věta 9: každá konvergentní posloupnost je cauchyovská.
+
+#k3-16 | K3 | def | 4 5 4 3 | Úplný metrický prostor
+(X, ρ) je úplný, pokud každá cauchyovská posloupnost prvků z X je konvergentní.
+Příklady: (ℝ, ρ_eukl) a (ℝⁿ, ρ_eukl) jsou úplné; ((0, 1), ρ_eukl) není úplný.
+
+#k3-17 | K3 | thm | 3 4 3 1 | Věta 10 (úplnost a uzavřenost)
+Nechť (X, ρ) je úplný metrický prostor, M ⊆ X. Pak (M, ρ) je úplný právě tehdy, když M je uzavřená v (X, ρ).
+Příklad: M ⊆ ℝⁿ: (M, ρ_eukl) je úplný ⇔ M je uzavřená.
+
+#k3-18 | K3 | tf | 2 4 3 1 | Úplnost (0, 1)
+? ((0, 1), |·|) je úplný metrický prostor.
+! N
+Není: xₙ = 1/n je cauchyovská, ale její limita 0 ∉ (0, 1). Souhlasí s Větou 10: (0, 1) není uzavřená v úplném ℝ.
+
+#k3-19 | K3 | def | 2 3 3 1 | Měřitelná komplexní funkce a Věta 11
+f: X → ℂ na měřitelném prostoru (X, 𝒜) je měřitelná, pokud f⁻¹(V) ∈ 𝒜 pro každou otevřenou V ⊆ ℂ.
+Věta 11: (i) u, v reálné měřitelné, f = u + iv ⇒ f měřitelná; (ii) f = u + iv měřitelná ⇒ u, v, |f| měřitelné; (iii) f, g měřitelné ⇒ f + g, fg měřitelné; (iv) f měřitelná ⇒ existuje měřitelná α, |α| = 1, f = α|f|.
+
+#k3-20 | K3 | def | 2 3 3 1 | L¹(X, μ) a integrál komplexní funkce
+L¹(X, μ) je soubor všech komplexních měřitelných f na X splňujících ∫_X |f| dμ < ∞.
+Pro E ∈ 𝒜, f = u + iv ∈ L¹(X, μ): ∫_E f dμ = ∫_E u dμ + i ∫_E v dμ.
+Dobře definováno, neboť |u| ≤ |f|, |v| ≤ |f|.
+
+#k3-21 | K3 | thm | 4 4 4 5 | Věta 12 (Jensenova nerovnost)
+Nechť (Ω, 𝒜, μ) je prostor s mírou, μ(Ω) = 1, (a, b) ⊆ ℝ. Je-li f ∈ L¹(Ω, μ) reálná, a < f(x) < b pro x ∈ Ω, a φ konvexní na (a, b), pak
+φ(∫_Ω f dμ) ≤ ∫_Ω φ ∘ f dμ.
+(Konvexní funkce na (a, b) je na (a, b) spojitá.)
+
+#k3-22 | K3 | brg | 3 3 3 4 | Jensen → AG nerovnost
+? Jak z Jensenovy nerovnosti plyne (y₁⋯yₙ)^{1/n} ≤ (y₁ + ⋯ + yₙ)/n?
+Vezmi Ω = {1, …, n} s mírou 1/n v každém bodě, f(i) = log yᵢ a φ = exp (konvexní). Jensen: exp((1/n)Σ log yᵢ) ≤ (1/n)Σ yᵢ, tj. geometrický průměr ≤ aritmetický.
+Ve financích: E[φ(X)] ≥ φ(E X) pro konvexní φ – proto má konvexní výplata (opce) hodnotu i při E X fixním.
+
+#k3-23 | K3 | def | 2 4 3 2 | Sdružené exponenty
+p, q > 0 splňující p + q = pq, neboli 1/p + 1/q = 1, nazýváme sdružené exponenty; pak nutně 1 < p, q < ∞; pro p → 1+ je q → ∞. Dvojici 1, ∞ též nazýváme sdruženými exponenty. Značíme p′ = q.
+Příklady: 2′ = 2, 1′ = ∞, ∞′ = 1, 3′ = 3/2.
+(Oprava: ve skriptu je překlep „1/p + 1/q + 1“.)
+
+#k3-24 | K3 | thm | 4 5 4 4 | Věta 13 (Hölderova a Minkowského nerovnost)
+Nechť p, q jsou sdružené exponenty, 1 < p < ∞, (X, 𝒜, μ) prostor s mírou, f, g: X → [0, ∞] měřitelné. Pak
+(i) Hölder: ∫_X fg dμ ≤ (∫_X fᵖ dμ)^{1/p} (∫_X g^q dμ)^{1/q},
+(ii) Minkowski: (∫_X (f + g)ᵖ dμ)^{1/p} ≤ (∫_X fᵖ dμ)^{1/p} + (∫_X gᵖ dμ)^{1/p}.
+
+#k3-25 | K3 | def | 4 5 4 3 | Lᵖ-norma a prostor Lᵖ(X, μ), 1 ≤ p < ∞
+Pro měřitelnou f: X → ℂ: ‖f‖ₚ = (∫_X |f|ᵖ dμ)^{1/p}; Lᵖ(X, μ) je množina f s ‖f‖ₚ < ∞.
+Pro podmnožinu ℝⁿ s Lebesgueovou mírou píšeme Lᵖ(X); pro počítací míru na A píšeme ℓᵖ(A), resp. ℓᵖ pro A = ℕ, kde ‖{aₙ}‖ₚ = (Σ |aₙ|ᵖ)^{1/p}.
+
+#k3-26 | K3 | def | 3 4 3 2 | Esenciální supremum, L^∞
+Pro měřitelnou g: X → [0, ∞] nechť S je množina α ∈ ℝ s μ(g⁻¹((α, ∞])) = 0. Je-li S = ∅, β = ∞, jinak β = inf S. β = ess sup g.
+‖f‖_∞ = ess sup |f|; L^∞(X, μ) = {f : ‖f‖_∞ < ∞} (esenciálně omezené funkce).
+|f(x)| ≤ λ pro s.v. x ⇔ λ ≥ ‖f‖_∞. Pro počítací míru je ess sup = sup.
+
+#k3-27 | K3 | thm | 4 5 4 4 | Věta 14 (Hölderova nerovnost pro Lᵖ)
+Nechť p, q jsou sdružené exponenty, 1 ≤ p ≤ ∞, f ∈ Lᵖ(X, μ), g ∈ L^q(X, μ). Pak fg ∈ L¹(X, μ) a
+‖fg‖₁ ≤ ‖f‖ₚ ‖g‖_q.
+
+#k3-28 | K3 | thm | 3 5 4 2 | Věta 15 (trojúhelníková nerovnost pro Lᵖ)
+Nechť 1 ≤ p ≤ ∞, f, g ∈ Lᵖ(X, μ). Pak f + g ∈ Lᵖ(X, μ) a
+‖f + g‖ₚ ≤ ‖f‖ₚ + ‖g‖ₚ.
+(Oprava: ve skriptu překlep ‖g‖_q.)
+
+#k3-29 | K3 | brk | 3 4 3 1 | Proč třídy ekvivalence v Lᵖ?
+? ρ(f, g) = ‖f − g‖ₚ na Lᵖ(X, μ) – proč to není metrika na funkcích a jak se to opraví?
+‖f − g‖ₚ = 0 neimplikuje f = g, jen f = g μ-s.v. – selže axiom (i) metriky.
+Řešení: f ∼ g ⇔ f = g μ-s.v.; na třídách ekvivalence je ρ(F, G) = ‖f − g‖ₚ (f ∈ F, g ∈ G) korektně definovaná metrika. Lᵖ(X, μ) je vektorový prostor nad ℂ.
+
+#k3-30 | K3 | thm | 5 5 5 4 | Věta 16 (úplnost Lᵖ)
+Nechť (X, 𝒜, μ) je prostor s mírou, 1 ≤ p ≤ ∞. Pak Lᵖ(X, μ) je úplný metrický prostor.
+
+#k3-31 | K3 | thm | 3 4 4 2 | Věta 17 (konvergence v Lᵖ a bodová konvergence s.v.)
+Nechť 1 ≤ p ≤ ∞, {fₙ} je cauchyovská posloupnost v Lᵖ(X, μ) s limitou f. Pak existuje podposloupnost {f_{nₖ}} taková, že f_{nₖ}(x) → f(x) pro μ-s.v. x ∈ X.
+
+#k3-32 | K3 | tf | 3 4 4 2 | Lᵖ-konvergence ⇒ bodová s.v.?
+? {fₙ} cauchyovská v Lᵖ, p < ∞ ⇒ fₙ → f μ-s.v.
+! N
+Obecně ne. Věta 17 zaručuje bodovou konvergenci s.v. pouze pro vhodnou podposloupnost.
+
+#k3-33 | K3 | brk | 3 4 3 2 | Bodově k 0, ale ne v Lᵖ
+? Najdi fₙ s fₙ(x) → 0 pro každé x ∈ ℝ, ale fₙ ↛ 0 v Lᵖ(ℝ).
+fₙ = χ_(n, n+1): pro každé x je fₙ(x) = 0 od jistého n, ale ‖fₙ‖ₚ = 1 pro všechna n. „Hmota utíká do nekonečna“ – bodová konvergence nekontroluje integrál (srv. předpoklad majoranty v Lebesgueově větě).
+
+#k3-34 | K3 | def | 2 4 3 2 | Jednoduchá funkce
+s: X → ℂ je jednoduchá, pokud obor hodnot s je konečný. Lze psát s = Σᵢ₌₁ⁿ αᵢ χ_{Aᵢ}, kde {α₁, …, αₙ} je obor hodnot a Aᵢ = {x : s(x) = αᵢ}; s je měřitelná ⇔ Aᵢ ∈ 𝒜 pro všechna i.
+
+#k3-35 | K3 | thm | 3 5 4 2 | Věta 18 (aproximace jednoduchými funkcemi)
+Nechť (X, 𝒜) je měřitelný prostor, f: X → [0, ∞] měřitelná. Pak existují jednoduché měřitelné sₙ takové, že
+(a) 0 ≤ s₁ ≤ s₂ ≤ ⋯ ≤ f,
+(b) limₙ sₙ(x) = f(x) pro x ∈ X.
+
+#k3-36 | K3 | thm | 3 4 4 2 | Věta 19 (hustota jednoduchých funkcí v Lᵖ)
+Nechť S je množina všech komplexních měřitelných jednoduchých s na X splňujících μ({x : s(x) ≠ 0}) < ∞. Je-li 1 ≤ p < ∞, pak S je hustá v Lᵖ(X, μ).
+
+#k3-37 | K3 | def | 2 3 3 1 | Nosič, C_c(X), C₀(ℝⁿ)
+supp f = uzávěr {x ∈ X : f(x) ≠ 0}. C_c(X) = spojité komplexní funkce s kompaktním nosičem (vektorový prostor; je-li X kompaktní, C_c(X) = C(X)).
+f: ℝⁿ → ℂ se anuluje v ∞, pokud ∀ε > 0 ∃ kompaktní K: |f(x)| < ε pro x ∈ ℝⁿ \ K; spojité takové funkce tvoří C₀(ℝⁿ).
+Příklad: 1/(1 + |x|) ∈ C₀(ℝⁿ) \ C_c(ℝⁿ).
+
+#k3-38 | K3 | thm | 3 3 4 1 | Věta 20 (Luzinova)
+Nechť f: ℝⁿ → ℂ je lebesgueovsky měřitelná a λⁿ({x : f(x) ≠ 0}) < ∞. Nechť ε > 0. Pak existuje g ∈ C_c(ℝⁿ) splňující λⁿ({x : f(x) ≠ g(x)}) < ε a sup |g| ≤ sup |f|.
+
+#k3-39 | K3 | thm | 3 4 4 2 | Věta 21 (hustota spojitých funkcí v Lᵖ)
+Nechť 1 ≤ p < ∞. Pak C_c(ℝⁿ) je hustá v Lᵖ(ℝⁿ).
+
+#k3-40 | K3 | tf | 3 4 3 1 | C_c hustá v L^∞?
+? C_c(ℝ) je hustá v L^∞(ℝ).
+! N
+Věta 21 vyžaduje p < ∞. Limita v ‖·‖_∞ spojitých funkcí je (s.v. rovna) spojité funkci, takže např. χ_[0,1] nelze aproximovat. Uzávěr C_c v supremové metrice je C₀ (Věta 22).
+
+#k3-41 | K3 | thm | 2 3 3 1 | Věta 22 (uzávěr C_c v supremové metrice)
+Nechť (C(ℝⁿ), ρ_∞) je prostor omezených spojitých funkcí na ℝⁿ se supremovou metrikou ρ_∞(f, g) = sup |f(x) − g(x)|. Pak uzávěr C_c(ℝⁿ) v tomto prostoru je C₀(ℝⁿ).
+
+#k3-42 | K3 | def | 4 5 4 3 | Prostor se skalárním součinem, norma
+H je vektorový prostor nad ℂ; každé dvojici x, y ∈ H je přiřazeno ⟨x, y⟩ ∈ ℂ tak, že
+(i) ⟨x, y⟩ je komplexně sdružené k ⟨y, x⟩,
+(ii) ⟨x + y, z⟩ = ⟨x, z⟩ + ⟨y, z⟩,
+(iii) ⟨αx, y⟩ = α⟨x, y⟩,
+(iv) ⟨x, x⟩ ≥ 0,
+(v) ⟨x, x⟩ = 0 ⇔ x = 0.
+‖x‖ = √⟨x, x⟩. Platí Schwarzova nerovnost |⟨x, y⟩| ≤ ‖x‖‖y‖ a trojúhelníková ‖x + y‖ ≤ ‖x‖ + ‖y‖; ρ(x, y) = ‖x − y‖ je metrika.
+
+#k3-43 | K3 | def | 5 5 4 4 | Hilbertův prostor
+Prostor se skalárním součinem H je Hilbertův, je-li metrický prostor (H, ρ), ρ(x, y) = ‖x − y‖, úplný.
+Příklady: ℂ s ⟨x, y⟩ = x·ȳ; ℂⁿ s ⟨x, y⟩ = Σ xᵢ ȳᵢ; L²(X, μ) s ⟨f, g⟩ = ∫_X f ḡ dμ (norma ‖f‖₂).
+
+#k3-44 | K3 | brk | 3 4 3 2 | Skalární součin bez úplnosti
+? Proč spojité funkce na [0, 1] s ⟨f, g⟩ = ∫₀¹ f ḡ dt nejsou Hilbertův prostor?
+Je to prostor se skalárním součinem, ale není úplný: cauchyovské posloupnosti spojitých funkcí v L²-normě mohou mít limitu nespojitou (např. aproximace skoku). Jeho zúplněním je L²([0, 1]).
+
+#k3-45 | K3 | thm | 2 4 3 1 | Věta 23 (spojitost skalárního součinu a normy)
+Nechť H je Hilbertův prostor, y ∈ H. Pak zobrazení x ↦ ⟨x, y⟩, x ↦ ⟨y, x⟩, x ↦ ‖x‖ jsou spojitá na H.
+
+#k3-46 | K3 | def | 2 4 3 1 | Uzavřený podprostor, konvexní množina
+M ⊆ H je podprostor, pokud x, y ∈ M ⇒ x + y ∈ M a x ∈ M, α ∈ ℂ ⇒ αx ∈ M. Je uzavřený, je-li uzavřenou podmnožinou H. Je-li M podprostor, je M̄ také podprostor.
+E ⊆ V je konvexní, pokud x, y ∈ E, 0 < t < 1 ⇒ (1 − t)x + ty ∈ E.
+
+#k3-47 | K3 | def | 3 5 4 3 | Ortogonalita, x^⊥, M^⊥
+x ⊥ y, pokud ⟨x, y⟩ = 0 (relace je symetrická).
+x^⊥ = {y ∈ H : ⟨x, y⟩ = 0}, M^⊥ = {y ∈ H : ⟨x, y⟩ = 0 pro každé x ∈ M}.
+x^⊥ a M^⊥ jsou uzavřené podprostory H.
+Příklad: H = L²((0, 1)), g ≡ 1 ⇒ g^⊥ = {f : ∫₀¹ f = 0}.
+
+#k3-48 | K3 | thm | 4 5 4 3 | Věta 24 (prvek s nejmenší normou)
+Nechť H je Hilbertův prostor, E ⊆ H neprázdná, uzavřená a konvexní. Pak existuje právě jeden x ∈ E takový, že ‖x‖ = min_{y∈E} ‖y‖.
+(V důkazu klíčové rovnoběžníkové pravidlo ‖x + y‖² + ‖x − y‖² = 2‖x‖² + 2‖y‖².)
+
+#k3-49 | K3 | brk | 3 4 4 2 | Věta 24 bez uzavřenosti / konvexity
+? Co se pokazí ve Větě 24, vynecháme-li uzavřenost, resp. konvexitu E?
+Bez uzavřenosti: E = {y : ‖y − a‖ < 1}, ‖a‖ = 2 – inf ‖y‖ = 1 se nenabývá (existence selže).
+Bez konvexity: E = jednotková sféra {‖y‖ = 1} – minimum nabývá každý bod (jednoznačnost selže).
+Úplnost H je nutná také: minimalizující posloupnost je cauchyovská díky rovnoběžníkovému pravidlu, limitu potřebujeme v E.
+
+#k3-50 | K3 | thm | 5 5 5 5 | Věta 25 (o ortogonální projekci)
+Nechť H je Hilbertův prostor a M jeho uzavřený podprostor.
+(i) Pro každé x ∈ H existuje jednoznačný rozklad x = Px + Qx, kde Px ∈ M a Qx ∈ M^⊥.
+(ii) Px, Qx jsou body z M, resp. M^⊥, které mají od x nejmenší vzdálenost.
+(iii) P: H → M, Q: H → M^⊥ jsou lineární.
+(iv) ‖x‖² = ‖Px‖² + ‖Qx‖².
+
+#k3-51 | K3 | thm | 5 5 5 4 | Věta 26 (Rieszova věta o reprezentaci, Hilbertův prostor)
+Nechť H je Hilbertův prostor a L je spojitý lineární funkcionál na H. Pak existuje právě jedno y ∈ H takové, že Lx = ⟨x, y⟩ pro x ∈ H.
+
+#k3-52 | K3 | def | 3 5 3 3 | Ortonormální množina, Fourierovy koeficienty
+{u_α : α ∈ A} je ortonormální, pokud ⟨u_α, u_β⟩ = 0 pro α ≠ β a ‖u_α‖ = 1 pro všechna α.
+Pro x ∈ H je x̂(α) = ⟨x, u_α⟩, α ∈ A – Fourierovy koeficienty x vzhledem k {u_α}.
+
+#k3-53 | K3 | thm | 4 5 4 4 | Věta 27 (konečné ortonormální množiny)
+Nechť {u_α : α ∈ F} je konečná ortonormální množina v H, M_F její lineární obal.
+(i) Je-li φ komplexní funkce na F, existuje y ∈ M_F s ŷ(α) = φ(α); y = Σ_{α∈F} φ(α)u_α a ‖y‖² = Σ |φ(α)|².
+(ii) Je-li x ∈ H a s_F(x) = Σ_{α∈F} x̂(α)u_α, pak ‖x − s_F(x)‖ < ‖x − s‖ pro s ∈ M_F, s ≠ s_F(x), a Σ_{α∈F} |x̂(α)|² ≤ ‖x‖². Tj. s_F(x) je nejlepší aproximace x v M_F.
+
+#k3-54 | K3 | def | 2 3 3 1 | Součet přes libovolnou množinu, izometrie
+Σ_{α∈A} φ(α) je Lebesgueův integrál φ vzhledem k počítací míře na A; pro 0 ≤ φ ≤ ∞ je to supremum všech konečných součtů φ(α₁) + ⋯ + φ(αₙ) přes po dvou různé αᵢ.
+f: (X, ρ) → (Y, σ) je izometrie, pokud σ(f(x), f(y)) = ρ(x, y) pro x, y ∈ X.
+
+#k3-55 | K3 | thm | 4 5 4 3 | Věta 28 (Bessel, Riesz–Fischer)
+Nechť {u_α : α ∈ A} je ortonormální množina v H a P její lineární obal.
+(i) Besselova nerovnost: Σ_{α∈A} |x̂(α)|² ≤ ‖x‖², x ∈ H.
+(ii) Rieszova–Fischerova věta: x ↦ x̂ je spojité lineární zobrazení H na ℓ²(A).
+(iii) Restrikce tohoto zobrazení na P je izometrie P na ℓ²(A).
+
+#k3-56 | K3 | thm | 5 5 5 4 | Věta 29 (maximální ortonormální množina, Parseval)
+Pro ortonormální množinu {u_α : α ∈ A} v H jsou ekvivalentní:
+(i) {u_α} je maximální (každá ortonormální množina obsahující {u_α} je rovna {u_α});
+(ii) lineární obal {u_α} je hustý v H;
+(iii) Σ_{α∈A} |x̂(α)|² = ‖x‖² pro x ∈ H;
+(iv) Parsevalova rovnost: Σ_{α∈A} x̂(α) ŷ(α)‾ = ⟨x, y⟩ pro x, y ∈ H.
+Maximální ortonormální množina = ortonormální báze H.
+
+#k3-57 | K3 | thm | 4 4 4 2 | Věta 30 a izomorfismus s ℓ²(A)
+Hilbertovy prostory H₁, H₂ jsou izomorfní, existuje-li lineární bijekce Λ: H₁ → H₂ s ⟨Λx, Λy⟩ = ⟨x, y⟩.
+Věta 30: každá ortonormální množina B v H je obsažena v nějaké maximální ortonormální množině A.
+Důsledek: je-li {u_α : α ∈ A} maximální ortonormální, je x ↦ x̂ izomorfismus H na ℓ²(A); každý netriviální Hilbertův prostor je izomorfní ℓ²(A) pro nějakou A.
+
+#k3-58 | K3 | def | 2 3 3 1 | Částečné uspořádání, Hausdorffova věta o maximalitě
+(P, ≤) je částečně uspořádaná: (i) a ≤ b, b ≤ c ⇒ a ≤ c, (ii) a ≤ a, (iii) a ≤ b, b ≤ a ⇒ a = b. L ⊆ P je totálně uspořádaná, pokud pro všechna a, b ∈ L je a ≤ b nebo b ≤ a.
+Hausdorffova věta o maximalitě: každá neprázdná částečně uspořádaná množina obsahuje maximální totálně uspořádanou podmnožinu. (Používá se v důkazu Věty 30.)
+
+#k3-59 | K3 | def | 3 4 3 3 | Trigonometrické polynomy a báze L²(𝕋)
+𝕋 = {z ∈ ℂ : |z| = 1}; funkce na 𝕋 ztotožňujeme s 2π-periodickými funkcemi na ℝ (f(t) = F(e^{it})). Lᵖ(𝕋) bereme vůči normované míře dx/2π na (−π, π).
+Trigonometrický polynom: f(t) = a₀ + Σ_{n=1}^N (aₙ cos nt + bₙ sin nt) = Σ_{n=−N}^N cₙ e^{int}.
+uₙ(t) = e^{int}, n ∈ ℤ, je maximální ortonormální množina v L²(𝕋) se ⟨f, g⟩ = (1/2π)∫_{−π}^{π} f ḡ dt.
+
+#k3-60 | K3 | def | 4 5 4 4 | Fourierovy koeficienty a Fourierova řada na 𝕋
+Pro f ∈ L¹(𝕋): f̂(n) = (1/2π) ∫_{−π}^{π} f(t) e^{−int} dt, n ∈ ℤ.
+Fourierova řada: Σ_{n=−∞}^{∞} f̂(n) e^{int}; částečné součty s_N(t) = Σ_{n=−N}^{N} f̂(n) e^{int}.
+
+#k3-61 | K3 | thm | 4 4 4 3 | Riesz–Fischer a Parseval na 𝕋
+Riesz–Fischer: je-li Σ_{n∈ℤ} |cₙ|² < ∞, existuje f ∈ L²(𝕋) s cₙ = f̂(n) pro n ∈ ℤ.
+Parseval: pro f, g ∈ L²(𝕋) je Σ f̂(n) ĝ(n)‾ = (1/2π)∫_{−π}^{π} f ḡ dt; speciálně Σ |f̂(n)|² = (1/2π)∫ |f|².
+Důsledky: ‖f − s_N‖₂ → 0 (částečné součty konvergují v L²); f ↦ f̂ je izomorfismus L²(𝕋) a ℓ²(ℤ).
+
+#k3-62 | K3 | def | 2 3 4 2 | Reálná Fourierova řada, sudé a liché funkce
+Pro reálnou f ∈ L¹(𝕋): a₀/2 + Σ (aₙ cos nt + bₙ sin nt), kde
+a₀ = (1/π)∫_{−π}^{π} f, aₙ = (1/π)∫ f(t) cos nt dt, bₙ = (1/π)∫ f(t) sin nt dt.
+Parseval: (1/π)∫ |f|² = a₀²/2 + Σ (aₙ² + bₙ²).
+f sudá ⇒ bₙ = 0, aₙ = (2/π)∫₀^π f cos nt; f lichá ⇒ aₙ = 0, bₙ = (2/π)∫₀^π f sin nt.
+
+#k3-63 | K3 | brg | 3 3 4 2 | Parseval počítá řady
+? Jak z Fourierovy řady funkce sgn t na [−π, π) plyne Σ_{k≥0} 1/(2k+1)² = π²/8?
+sgn t má reálnou Fourierovu řadu (4/π) Σ_{k≥0} sin((2k+1)t)/(2k+1). Parseval: (1/π)∫_{−π}^{π} 1 dt = 2 = (16/π²) Σ 1/(2k+1)², odtud Σ 1/(2k+1)² = π²/8.
+Pro f(t) = t²: řada π²/3 + 4Σ (−1)ⁿ cos(nt)/n²; kdybychom věděli, že v t = π konverguje k f, dostaneme Σ 1/n² = π²/6.
+
+#k3-64 | K3 | def | 4 5 4 3 | Normovaný lineární prostor, Banachův prostor
+X vektorový prostor nad ℂ, každému x přiřazeno ‖x‖ ≥ 0 tak, že (i) ‖x + y‖ ≤ ‖x‖ + ‖y‖, (ii) ‖αx‖ = |α|‖x‖, (iii) ‖x‖ = 0 ⇒ x = 0.
+ρ(x, y) = ‖x − y‖ je metrika. Banachův prostor = normovaný lineární prostor úplný v této metrice.
+Příklady: ℂ; každý Hilbertův prostor; Lᵖ(X, μ), 1 ≤ p ≤ ∞.
+(Oprava: ve skriptu překlep „‖x‖ = 0 ⇒ ‖x‖ = 0“.)
+
+#k3-65 | K3 | brk | 3 4 3 1 | Normovaný, ale ne Banachův
+? Uveď normovaný lineární prostor, který není Banachův.
+X = {{aₙ} : aₙ ≠ 0 jen pro konečně mnoho n} se ‖{aₙ}‖ = supₙ |aₙ|. Posloupnost x^(k) = (1, 1/2, …, 1/k, 0, 0, …) je cauchyovská, ale její „limita“ (1/n)ₙ v X neleží.
+
+#k3-66 | K3 | def | 3 5 4 2 | Norma lineárního zobrazení, omezený funkcionál
+Pro lineární Λ: X → Y: ‖Λ‖ = sup{‖Λx‖_Y : ‖x‖_X ≤ 1} (stačí sup přes ‖x‖ = 1). Je-li ‖Λ‖ < ∞, je Λ omezené; pro Y = ℂ omezený lineární funkcionál.
+‖Λ‖ je nejmenší číslo s ‖Λx‖ ≤ ‖Λ‖‖x‖ pro všechna x.
+Příklad: φ: ℓ¹ → ℂ, φ({xₙ}) = x₁, má ‖φ‖ = 1 a normy nabývá.
+
+#k3-67 | K3 | thm | 4 5 4 2 | Věta 31 (omezenost ⇔ spojitost)
+Nechť X, Y jsou normované lineární prostory, Λ: X → Y lineární. Ekvivalentní:
+(i) Λ je omezené; (ii) Λ je spojité; (iii) Λ je spojité v 0.
+
+#k3-68 | K3 | thm | 5 5 4 2 | Věta 32 (Baireova)
+Nechť (X, ρ) je úplný metrický prostor. Pak průnik spočetně mnoha hustých otevřených množin v X je hustá množina v X (speciálně neprázdná, je-li X ≠ ∅).
+A je typu G_δ, je-li průnikem spočetně mnoha otevřených množin (např. {0} v ℝ).
+
+#k3-69 | K3 | thm | 5 4 5 2 | Věta 33 (Banach–Steinhaus, princip stejnoměrné omezenosti)
+Nechť X je Banachův prostor, Y normovaný lineární prostor, {Λ_α}_{α∈A} omezená lineární zobrazení X do Y. Pak buď
+(i) existuje M < ∞ s ‖Λ_α‖ ≤ M pro všechna α ∈ A,
+nebo
+(ii) sup_α ‖Λ_α x‖ = ∞ pro všechna x z nějaké husté G_δ množiny v X.
+
+#k3-70 | K3 | brg | 3 3 4 2 | Divergentní Fourierova řada spojité funkce
+? Jak z Banach–Steinhausovy věty plyne existence f ∈ C(𝕋), jejíž Fourierova řada diverguje v 0?
+Λₙf = sₙ(f, 0) (částečný součet v 0) jsou omezené funkcionály na Banachově C(𝕋) a ‖Λₙ‖ → ∞. Alternativa (i) Věty 33 tedy neplatí, takže sup_n |sₙ(f, 0)| = ∞ pro f z husté G_δ množiny – takové f existují (dokonce „většina“).
+
+#k3-71 | K3 | thm | 4 4 5 2 | Věta 34 (o otevřeném zobrazení, Banachovy prostory)
+Nechť X, Y jsou Banachovy prostory a Λ omezené lineární zobrazení X na Y. Pak Λ(G) je otevřená v Y pro každou otevřenou G v X.
+
+#k3-72 | K3 | thm | 3 4 4 2 | Věta 35 (spojitost inverzního zobrazení)
+Nechť X, Y jsou Banachovy prostory, Λ omezené lineární zobrazení X na Y, které je prosté. Pak existuje δ > 0 s ‖Λx‖ ≥ δ‖x‖ pro x ∈ X; tedy Λ⁻¹ je omezené lineární zobrazení Y na X.
+
+#k3-73 | K3 | thm | 5 5 5 3 | Věta 36 (Hahnova–Banachova)
+Je-li M podprostor normovaného lineárního prostoru X a f omezený lineární funkcionál na M, pak f lze rozšířit na omezený lineární funkcionál F na X s ‖F‖ = ‖f‖.
+(Pro Hilbertův X je rozšíření jediné a je rovno 0 na M^⊥; obecně jich může existovat více.)
+
+#k3-74 | K3 | thm | 3 4 4 2 | Věty 37 a 38 (důsledky Hahn–Banacha)
+Věta 37: Nechť M je uzavřený podprostor normovaného X a x₀ ∈ X \ M. Pak existuje omezený lineární funkcionál f na X s f(x) = 0 pro x ∈ M a f(x₀) ≠ 0.
+Věta 38: Je-li x₀ ∈ X, x₀ ≠ 0, existuje omezený lineární funkcionál f na X s normou 1 a f(x₀) = ‖x₀‖.
+
+#k3-75 | K3 | def | 4 5 4 3 | Duální prostor X*
+X* = soubor všech omezených lineárních funkcionálů na normovaném X.
+• X* je Banachův prostor.
+• X ≠ {0} ⇒ X* ≠ {0}; X* odděluje body X.
+• ‖x‖ = sup{|f(x)| : f ∈ X*, ‖f‖ = 1}; f ↦ f(x) je omezený funkcionál na X* s normou ‖x‖.
+
+#k3-76 | K3 | thm | 4 4 5 4 | Věta 39 (duál Lᵖ)
+Nechť (X, 𝒜, μ) je prostor se σ-konečnou mírou, 1 ≤ p < ∞, Φ omezený lineární funkcionál na Lᵖ(X, μ). Pak existuje právě jedna g ∈ L^q(X, μ), q sdružený exponent k p, taková, že
+Φ(f) = ∫_X f g dμ, f ∈ Lᵖ(X, μ), a ‖Φ‖ = ‖g‖_q.
+Tj. g ↦ Φ je lineární izometrie L^q na (Lᵖ)*.
+
+#k3-77 | K3 | tf | 3 4 4 2 | Duál L^∞
+? (L^∞[0, 1])* = L¹[0, 1] jako ve Větě 39.
+! N
+Věta 39 neplatí pro p = ∞: existuje omezený lineární funkcionál na L^∞([0, 1]), který není tvaru ∫ fg pro g ∈ L¹([0, 1]).
+
+#k3-78 | K3 | thm | 4 4 4 3 | Věta 40 (reprezentace nezáporných funkcionálů na C(K))
+Λ na C(K) je nezáporný, pokud Λf ≥ 0 pro každou nezápornou f ∈ C(K).
+Věta 40: Nechť K je kompaktní metrický prostor, Λ nezáporný lineární funkcionál na C(K). Pak existuje právě jedna regulární borelovská míra μ na K s Λ(f) = ∫_K f dμ, f ∈ C(K).
+Regulární: μ(B) = inf{μ(U) : U ⊇ B otevřená} = sup{μ(F) : F ⊆ B uzavřená}.
+
+#k3-79 | K3 | def | 3 3 3 2 | Komplexní míra, totální variace
+μ: 𝒜 → ℂ je komplexní míra, pokud μ(∅) = 0 a μ(⋃ Aₙ) = Σ μ(Aₙ) pro po dvou disjunktní Aₙ ∈ 𝒜.
+|μ|(E) = sup Σₙ |μ(Eₙ)| přes všechny rozklady E = ⋃ Eₙ na disjunktní měřitelné množiny; |μ| je nezáporná míra, |μ|(X) < ∞ (totální variace).
+Existuje h, |h| = 1, s dμ = h d|μ|; ∫ f dμ := ∫ f h d|μ|.
+
+#k3-80 | K3 | thm | 4 4 4 3 | Věta 41 (Rieszova věta o reprezentaci duálu C(K))
+Nechť K je kompaktní metrický prostor a Φ omezený lineární funkcionál na C(K). Pak existuje právě jedna regulární komplexní borelovská míra μ splňující Φ(f) = ∫_K f dμ, f ∈ C(K). Navíc ‖Φ‖ = |μ|(K).

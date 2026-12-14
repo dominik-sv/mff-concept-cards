@@ -1,0 +1,284 @@
+#k3-81 | K3 | def | 4 5 4 5 | Fourierova transformace na L¹(ℝ)
+m = Lebesgueova míra na ℝ dělená √(2π); Lᵖ = Lᵖ(ℝ) s normou vůči m.
+Pro f ∈ L¹: f̂(t) = ∫_{−∞}^{∞} f(x) e^{−ixt} dm(x), t ∈ ℝ.
+Integrál konverguje pro každé t, neboť |f(x)e^{−ixt}| = |f(x)|.
+
+#k3-82 | K3 | thm | 3 4 4 3 | Věta 42 (základní vlastnosti Fourierovy transformace)
+Nechť f ∈ L¹, α, λ ∈ ℝ.
+(i) g(x) = f(x)e^{iαx} ⇒ ĝ(t) = f̂(t − α).
+(ii) g(x) = f(x − α) ⇒ ĝ(t) = f̂(t)e^{−iαt}.
+(iii) g(x) = f(−x)‾ (komplexně sdružené) ⇒ ĝ(t) = f̂(t)‾.
+(iv) g(x) = f(x/λ), λ > 0 ⇒ ĝ(t) = λ f̂(λt).
+(Pozn.: ve skriptu se při převodu ztratily pruhy komplexního sdružení v (iii).)
+
+#k3-83 | K3 | thm | 4 5 4 4 | Věta 43 a definice konvoluce
+Nechť f, g ∈ L¹. Pak ∫ |f(x − y)g(y)| dm(y) < ∞ pro s.v. x ∈ ℝ; pro tato x položme
+h(x) = ∫ f(x − y)g(y) dm(y).
+Pak h ∈ L¹ a ‖h‖₁ ≤ ‖f‖₁‖g‖₁. h = f ∗ g je konvoluce f a g.
+
+#k3-84 | K3 | thm | 4 5 5 5 | Věta 44 (Fourierova transformace konvoluce a derivace)
+Nechť f ∈ L¹.
+(i) g ∈ L¹, h = f ∗ g ⇒ ĥ(t) = f̂(t)ĝ(t).
+(ii) Patří-li g(x) = −ix f(x) do L¹, pak ĝ(t) = (f̂)′(t).
+(iii) Je-li f′ ∈ L¹, pak (f′)^(t) = it f̂(t).
+(Fourierova transformace převádí konvoluci na součin a derivaci na násobení.)
+
+#k3-85 | K3 | thm | 4 4 5 3 | Věta 45 (spojitost Fourierovy transformace)
+Je-li f ∈ L¹, pak f̂ ∈ C₀ a ‖f̂‖_∞ ≤ ‖f‖₁.
+Tvrzení: f(x) = e^{−x²/2} splňuje f̂ = f.
+
+#k3-86 | K3 | thm | 5 5 5 4 | Věta 46 (o inverzi) a jednoznačnost
+Pokud f ∈ L¹, f̂ ∈ L¹ a g(x) = ∫ f̂(t) e^{ixt} dm(t), pak g ∈ C₀ a f(x) = g(x) s.v.
+Důsledek (jednoznačnost): f ∈ L¹ a f̂(t) = 0 pro všechna t ⇒ f = 0 s.v.
+
+#k3-87 | K3 | def | 4 4 4 3 | Fourierova transformace na L²
+Tvrzení: f ∈ L¹ ∩ L² ⇒ f̂ ∈ L² a ‖f̂‖₂ = ‖f‖₂.
+Pro f ∈ L² je fχ_(−N,N) ∈ L¹ a posloupnost {(fχ_(−N,N))^} je cauchyovská v L²; definujeme f̂ = lim_N (fχ_(−N,N))^ v L².
+Pro f ∈ L² je f̂ prvek L² (definován jen s.v.); pro f ∈ L¹ ∩ L² obě definice splývají s.v.
+
+#k3-88 | K3 | thm | 5 4 5 4 | Věta 47 (Plancherel a Parseval)
+Nechť f, g ∈ L². Pak
+(i) ‖f‖₂ = ‖f̂‖₂ (Plancherelova rovnost);
+(ii) ∫ f(x) g(x)‾ dm(x) = ∫ f̂(t) ĝ(t)‾ dm(t) (Parsevalova rovnost).
+
+#k3-89 | K3 | brg | 3 3 4 4 | Diferenciální rovnice přes Fourierovu transformaci
+? Jak Fourierova transformace řeší −u″ + u = f (f, u ∈ L¹)?
+Transformací (Věta 44(iii)): (t² + 1)û(t) = f̂(t), tj. û = f̂/(1 + t²). Protože 1/(1 + t²) je (až na konstantu) transformace e^{−|x|}, je u konvoluce: u(x) = ½ ∫ e^{−|x−y|} f(y) dy.
+Rovnice má nekonečně mnoho řešení, ale toto je jediné v L¹. Stejný princip (derivace → násobení) se používá při oceňování opcí přes charakteristické funkce.
+
+#k3-90 | K3 | def | 2 4 3 2 | Exponenciála na ℂ
+exp(z) = Σ zⁿ/n! (absolutně konvergentní), e^{a+b} = e^a e^b, Eulerův vzorec e^{x+iy} = e^x(cos y + i sin y).
+e^z ≠ 0; každé w ≠ 0 je tvaru e^z; exp je periodická s periodou 2πi.
+sin z = (e^{iz} − e^{−iz})/(2i), cos z = (e^{iz} + e^{−iz})/2.
+
+#k3-91 | K3 | def | 2 4 3 1 | Souvislá množina, komponenty, oblast
+E není souvislá, pokud E = A ∪ B pro neprázdné A, B s Ā ∩ B = ∅ = A ∩ B̄; jinak je souvislá.
+Komponenty = maximální souvislé podmnožiny E; jsou po dvou disjunktní a E je jejich sjednocením.
+E ⊆ ℂ je oblast, je-li neprázdná, otevřená a souvislá. Ω značí otevřenou podmnožinu ℂ.
+
+#k3-92 | K3 | def | 4 5 4 2 | Komplexní derivace, holomorfní funkce
+f′(z₀) = lim_{z→z₀} (f(z) − f(z₀))/(z − z₀), existuje-li. f je holomorfní (analytická) v Ω, pokud f′(z₀) existuje pro všechna z₀ ∈ Ω; H(Ω) = množina holomorfních funkcí na Ω.
+Součet, součin, složení holomorfních funkcí je holomorfní (stejná pravidla jako v ℝ). zⁿ, exp, sin, cos ∈ H(ℂ); 1/z ∈ H(ℂ \ {0}).
+
+#k3-93 | K3 | thm | 4 5 5 2 | Věta 48 (Cauchyovy–Riemannovy podmínky)
+f(a + ib) = f̃₁(a, b) + i f̃₂(a, b), z = a + ib ∈ Ω.
+(i) Existuje-li f′(z), existují parciální derivace f̃₁, f̃₂ v (a, b) a platí
+∂f̃₁/∂x = ∂f̃₂/∂y, ∂f̃₁/∂y = −∂f̃₂/∂x; navíc f′(z) = ∂f̃₁/∂x + i ∂f̃₂/∂x.
+(ii) Mají-li f̃₁, f̃₂ spojité parciální derivace a platí (C–R), pak f′(z) existuje.
+
+#k3-94 | K3 | tf | 3 4 3 1 | Je z ↦ z̄ holomorfní?
+? f(z) = z̄ je holomorfní na ℂ.
+! N
+f̃₁ = x, f̃₂ = −y: ∂f̃₁/∂x = 1 ≠ −1 = ∂f̃₂/∂y, Cauchyovy–Riemannovy podmínky selhávají v každém bodě. Reálná diferencovatelnost (jako zobrazení ℝ² → ℝ²) nestačí.
+
+#k3-95 | K3 | def | 3 5 4 2 | Mocninná řada, poloměr konvergence
+Mocninná řada o středu a: Σ cₙ(z − a)ⁿ. Existuje R ∈ [0, ∞] takové, že řada konverguje absolutně a stejnoměrně na D(a, r) pro r < R a diverguje pro z ∉ D̄(a, R):
+R = 1 / limsup_{n→∞} |cₙ|^{1/n} (1/0 = ∞, 1/∞ = 0).
+f lze vyjádřit mocninnou řadou v Ω, pokud pro každý kruh D(a, r) ⊆ Ω existuje mocninná řada konvergující k f na D(a, r).
+
+#k3-96 | K3 | thm | 3 5 4 2 | Věta 49 (derivace mocninné řady)
+Lze-li f vyjádřit mocninnou řadou v Ω, pak f ∈ H(Ω) a f′ lze také vyjádřit mocninnou řadou v Ω; pro f(z) = Σ cₙ(z − a)ⁿ na D(a, r) je f′(z) = Σ n cₙ(z − a)^{n−1}.
+Důsledek: f má derivace všech řádů, f^(k)(z) = Σ_{n≥k} n(n−1)⋯(n−k+1)cₙ(z − a)^{n−k}, speciálně cₖ = f^(k)(a)/k!.
+
+#k3-97 | K3 | def | 3 5 4 1 | Křivka, cesta, integrál podél cesty
+Křivka: spojité γ: [α, β] → X; γ* = γ([α, β]); uzavřená, je-li γ(α) = γ(β).
+Cesta: po částech spojitě diferencovatelná křivka v ℂ. Pro f spojitou na γ*:
+∫_γ f(z) dz = ∫_α^β f(γ(t)) γ′(t) dt.
+Nezávisí na parametrizaci; opačná cesta mění znaménko; |∫_γ f| ≤ ‖f‖_∞ ∫_α^β |γ′(t)| dt (délka cesty).
+Kladně orientovaná kružnice γ(t) = a + re^{it}, t ∈ [0, 2π]: ∫_γ f = ir ∫₀^{2π} f(a + re^{it}) e^{it} dt.
+
+#k3-98 | K3 | thm | 4 5 4 2 | Věta 50 (index bodu vzhledem ke křivce)
+Nechť γ je uzavřená cesta, Ω doplněk γ*. Ind_γ(z) = (1/2πi) ∫_γ dw/(w − z), z ∈ Ω.
+Ind_γ nabývá na Ω celočíselných hodnot, je konstantní na každé komponentě Ω a je roven 0 na neomezené komponentě.
+Příklad: pro kladně orientovanou kružnici je Ind = 1 uvnitř a 0 vně.
+
+#k3-99 | K3 | thm | 3 4 3 1 | Věta 51 (integrál derivace podél uzavřené cesty)
+Nechť F ∈ H(Ω) a F′ je spojitá v Ω. Pak ∫_γ F′(z) dz = 0 pro každou uzavřenou cestu γ v Ω.
+Důsledky: ∫_γ zⁿ dz = 0 pro n ∈ ℕ ∪ {0}; pro 0 ∉ γ* také pro n = −2, −3, … (pro n = −1 obecně ne!).
+(Oprava: ve skriptu „f ∈ H(Ω)“ místo F.)
+
+#k3-100 | K3 | thm | 4 5 4 1 | Věta 52 (Cauchyova věta pro trojúhelník)
+Nechť △ je trojúhelník v Ω, p ∈ Ω, f je spojitá na Ω a f ∈ H(Ω \ {p}). Pak ∫_{∂△} f(z) dz = 0.
+
+#k3-101 | K3 | thm | 4 5 5 1 | Věta 53 (Cauchyova věta pro konvexní množinu)
+Nechť Ω ⊆ ℂ je konvexní otevřená, p ∈ Ω, f spojitá na Ω a f ∈ H(Ω \ {p}). Pak f = F′ pro nějakou F ∈ H(Ω); speciálně ∫_γ f(z) dz = 0 pro každou uzavřenou cestu γ v Ω.
+
+#k3-102 | K3 | thm | 5 5 5 2 | Věta 54 (Cauchyův vzorec pro konvexní množinu)
+Nechť Ω je konvexní otevřená podmnožina ℂ, γ uzavřená cesta v Ω, f ∈ H(Ω). Je-li z ∈ Ω, z ∉ γ*, pak
+f(z) · Ind_γ(z) = (1/2πi) ∫_γ f(ξ)/(ξ − z) dξ.
+
+#k3-103 | K3 | thm | 5 5 5 2 | Věta 55 (holomorfní ⇒ mocninná řada)
+Nechť Ω ⊆ ℂ je otevřená, f ∈ H(Ω). Pak f lze vyjádřit mocninnou řadou v Ω.
+Důsledek: f ∈ H(Ω) ⇒ f′ ∈ H(Ω) (holomorfní funkce má derivace všech řádů).
+
+#k3-104 | K3 | thm | 3 4 4 1 | Věta 56 (Morerova)
+Nechť Ω ⊆ ℂ je otevřená, f spojitá na Ω a ∫_{∂△} f(z) dz = 0 pro každý uzavřený trojúhelník △ ⊆ Ω. Pak f ∈ H(Ω).
+
+#k3-105 | K3 | thm | 4 5 5 2 | Věta 57 (kořeny holomorfní funkce, věta o jednoznačnosti)
+z₀ je hromadný bod M, pokud každé D′(z₀, r) obsahuje bod M.
+Věta 57: Nechť Ω je oblast, f ∈ H(Ω), Z(f) = {a ∈ Ω : f(a) = 0}. Pak buď (i) Z(f) = Ω, nebo (ii) Z(f) nemá hromadný bod v Ω; v tom případě pro každé a ∈ Z(f) existuje jednoznačné m ∈ ℕ s f(z) = (z − a)^m g(z), g ∈ H(Ω), g(a) ≠ 0 (a je m-násobný kořen), a Z(f) je nejvýše spočetná.
+Důsledek: f, g ∈ H(Ω) shodné na množině s hromadným bodem v Ω ⇒ f = g na Ω.
+(Oprava: ve skriptu chybí „nemá“ v (ii).)
+
+#k3-106 | K3 | brk | 3 4 4 1 | Věta o jednoznačnosti bez souvislosti
+? Proč věta o jednoznačnosti vyžaduje, aby Ω byla oblast (souvislá)?
+Ω = D(0, 1) ∪ D(3, 1): f ≡ 0 a g = 0 na D(0, 1), g = 1 na D(3, 1) jsou holomorfní na Ω, rovnají se na D(0, 1), ale ne na Ω. Informace se nepřenese přes „mezeru“ mezi komponentami.
+
+#k3-107 | K3 | thm | 3 4 4 1 | Věta 58 (odstranitelná singularita)
+f má v a izolovanou singularitu, je-li a ∈ Ω, f ∈ H(Ω \ {a}); je odstranitelná, lze-li f v a dodefinovat na holomorfní funkci v Ω (např. (z² − 1)/(z − 1) v bodě 1).
+Věta 58: Je-li f ∈ H(Ω \ {a}) omezená na D′(a, r) pro nějaké r > 0, má f v a odstranitelnou singularitu.
+
+#k3-108 | K3 | thm | 4 5 5 1 | Věta 59 (klasifikace izolovaných singularit)
+Nechť a ∈ Ω, f ∈ H(Ω \ {a}). Nastává právě jedna možnost:
+(i) odstranitelná singularita;
+(ii) lim_{z→a} |f(z)| = ∞ – pak existuje jediné m ∈ ℕ s vlastní nenulovou lim (z − a)^m f(z) a c₁, …, c_m (c_m ≠ 0) tak, že f(z) − Σ_{k=1}^m cₖ/(z − a)^k má odstranitelnou singularitu – pól násobnosti m, Σ cₖ/(z − a)^k je hlavní část;
+(iii) pro každé r > 0 s D(a, r) ⊆ Ω je f(D′(a, r)) hustá v ℂ – podstatná singularita (např. e^{1/z} v 0).
+
+#k3-109 | K3 | thm | 3 3 3 2 | Tvrzení (Parsevalova rovnost pro mocninnou řadu)
+Je-li f(z) = Σ cₙ(z − a)ⁿ na D(a, R), pak pro 0 < r < R
+Σ |cₙ|² r^{2n} = (1/2π) ∫_{−π}^{π} |f(a + re^{iθ})|² dθ.
+
+#k3-110 | K3 | thm | 4 4 5 1 | Věta 60 (Liouvilleova)
+f je celá funkce, pokud f ∈ H(ℂ).
+Každá omezená celá funkce je konstantní.
+
+#k3-111 | K3 | thm | 4 4 5 2 | Věta 61 (princip maxima modulu)
+Nechť Ω je oblast, f ∈ H(Ω), D̄(a, r) ⊆ Ω. Pak |f(a)| ≤ max_θ |f(a + re^{iθ})|; rovnost nastává právě tehdy, když f je konstantní na Ω.
+Důsledek: je-li navíc f ≠ 0 na D̄(a, r), pak |f(a)| ≥ min_θ |f(a + re^{iθ})|.
+
+#k3-112 | K3 | thm | 5 3 5 2 | Věta 62 (základní věta algebry)
+Nechť n ∈ ℕ, P(z) = zⁿ + a_{n−1}z^{n−1} + ⋯ + a₁z + a₀, aᵢ ∈ ℂ. Pak P má v ℂ právě n kořenů (počítáno s násobností).
+(Důkaz: z Liouvilleovy věty aplikované na 1/P.)
+
+#k3-113 | K3 | thm | 3 4 4 1 | Věta 63 (Cauchyovy odhady)
+Nechť a ∈ ℂ, R > 0, f ∈ H(D(a, R)), |f(z)| ≤ M na D(a, R). Pak
+|f^(n)(a)| ≤ n! M / Rⁿ, n = 1, 2, …
+Odhad je optimální: f(z) = zⁿ na D(0, 1), M = 1, f^(n)(0) = n!.
+
+#k3-114 | K3 | thm | 3 4 4 1 | Věta 64 (holomorfnost při lokálně stejnoměrné konvergenci)
+fⱼ → f lokálně stejnoměrně, pokud pro každou kompaktní K ⊆ Ω konverguje stejnoměrně na K (např. zⁿ → 0 na D(0, 1), ale ne stejnoměrně na celém D(0, 1)).
+Věta 64: fⱼ ∈ H(Ω), fⱼ → f stejnoměrně na kompaktních podmnožinách Ω ⇒ f ∈ H(Ω) a fⱼ′ → f′ stejnoměrně na kompaktech; důsledek: i fⱼ^(n) → f^(n).
+
+#k3-115 | K3 | thm | 3 4 4 1 | Věta 65 (lokální existence inverzní funkce)
+Nechť φ ∈ H(Ω), z₀ ∈ Ω, φ′(z₀) ≠ 0. Pak existuje r > 0 s D(z₀, r) ⊆ Ω takové, že
+(i) φ je prostá na D(z₀, r),
+(ii) W = φ(D(z₀, r)) je otevřená,
+(iii) φ⁻¹ je holomorfní na W.
+
+#k3-116 | K3 | thm | 3 3 4 1 | Věta 66 (lokální m-násobnost)
+Nechť f ∈ H(D(a, R)) není konstantní, b = f(a) a f − b má v a kořen násobnosti m. Pak existují r ∈ (0, R), ρ > 0 tak, že pro každé w ∈ D′(b, ρ) nabývá f hodnoty w v právě m různých bodech z D(a, r).
+(Např. z^m nabývá každé w ≠ 0 v m bodech.)
+
+#k3-117 | K3 | thm | 4 4 5 1 | Věta 67 (o otevřeném zobrazení, komplexní)
+Nechť Ω je oblast, f ∈ H(Ω) není konstantní na Ω. Pak f je otevřené zobrazení: f(G) je otevřená pro každou otevřenou G ⊆ Ω.
+
+#k3-118 | K3 | thm | 3 4 4 1 | Věta 68 (prostá holomorfní funkce)
+Nechť Ω je oblast, f ∈ H(Ω) prostá na Ω. Pak f′(z) ≠ 0 pro všechna z ∈ Ω a inverzní funkce k f je holomorfní.
+
+#k3-119 | K3 | tf | 3 4 4 1 | f′ ≠ 0 ⇒ prostá?
+? f ∈ H(ℂ), f′ ≠ 0 všude ⇒ f je prostá.
+! N
+Opak Věty 68 neplatí: f(z) = e^z má f′ = e^z ≠ 0 všude, ale je 2πi-periodická, tedy není prostá. f′ ≠ 0 dává jen lokální prostotu (Věta 65).
+
+#k3-120 | K3 | def | 3 4 3 1 | Řetězec, cykl, index cyklu
+Řetězec Γ = γ₁ ∔ ⋯ ∔ γₙ (formální součet cest); cykl, jsou-li všechny γᵢ uzavřené. Γ* = ⋃ γᵢ*.
+∫_Γ f = Σ ∫_{γᵢ} f; Ind_Γ(α) = (1/2πi) ∫_Γ dz/(z − α) = Σ Ind_{γᵢ}(α) pro α ∉ Γ*.
+Obrácením všech cest dostaneme −Γ a ∫_{−Γ} f = −∫_Γ f.
+
+#k3-121 | K3 | thm | 5 5 5 2 | Věta 69 (globální Cauchyova věta a Cauchyův vzorec)
+Nechť Ω ⊆ ℂ je otevřená, f ∈ H(Ω). Je-li Γ cykl v Ω splňující Ind_Γ(α) = 0 pro α ∉ Ω, pak
+f(z) · Ind_Γ(z) = (1/2πi) ∫_Γ f(w)/(w − z) dw, z ∈ Ω \ Γ*,
+a ∫_Γ f(z) dz = 0.
+Důsledek: mají-li cykly Γ₀, Γ₁ stejný index pro všechna α ∉ Ω, je ∫_{Γ₀} f = ∫_{Γ₁} f.
+
+#k3-122 | K3 | thm | 2 3 3 1 | Věta 70 (Maříkova)
+Nechť γ: [α, β] → ℂ je uzavřená cesta, α < u < v < β, a, b ∈ ℂ, |b| = r > 0 a
+(i) γ(u) = a − b, γ(v) = a + b;
+(ii) |γ(s) − a| < r ⇔ u < s < v;
+(iii) |γ(s) − a| = r ⇔ s = u nebo s = v.
+Je-li D(a, r) \ γ* sjednocením dvou oblastí D₊, D₋ s a + bi ∈ D₊, a − bi ∈ D₋, pak Ind_γ(x) = 1 + Ind_γ(w) pro x ∈ D₊, w ∈ D₋.
+
+#k3-123 | K3 | def | 3 4 3 1 | Homotopie, jednoduše souvislý prostor
+Uzavřené křivky γ₀, γ₁: [0, 1] → X jsou X-homotopické, existuje-li spojité H: [0, 1]² → X s H(s, 0) = γ₀(s), H(s, 1) = γ₁(s), H(0, t) = H(1, t).
+γ₀ je 0-homotopická, je-li homotopická konstantní křivce. X souvislý, v němž je každá uzavřená křivka 0-homotopická, je jednoduše souvislý („nemá díru“). Každá konvexní oblast je jednoduše souvislá.
+
+#k3-124 | K3 | thm | 3 4 4 1 | Věta 71 (index při homotopii)
+Nechť Ω je oblast, Γ₀, Γ₁ jsou Ω-homotopické uzavřené cesty v Ω. Pak Ind_{Γ₁}(α) = Ind_{Γ₀}(α) pro α ∉ Ω.
+Pozn.: je-li Ω jednoduše souvislá, je Ind_Γ(α) = 0 pro α ∉ Ω a každou uzavřenou cestu Γ v Ω – předpoklad globální Cauchyovy věty je pak splněn automaticky.
+
+#k3-125 | K3 | def | 3 4 4 1 | Meromorfní funkce, reziduum
+f je meromorfní na Ω, existuje-li A ⊆ Ω bez hromadného bodu v Ω s f ∈ H(Ω \ A) a f má pól v každém bodě A (A = ∅ přípustné).
+Je-li Q(z) = Σ_{k=1}^m cₖ/(z − a)^k hlavní část f v pólu a, je Res(f, a) = c₁.
+
+#k3-126 | K3 | thm | 5 5 5 2 | Věta 72 (reziduová věta)
+Nechť f je meromorfní na Ω, A množina jejích pólů. Je-li Γ cykl v Ω \ A splňující Ind_Γ(α) = 0 pro α ∉ Ω, pak
+(1/2πi) ∫_Γ f(z) dz = Σ_{α∈A} Res(f, α) Ind_Γ(α).
+(Pro jednoduše souvislou Ω a uzavřenou cestu je předpoklad splněn.)
+
+#k3-127 | K3 | thm | 3 4 5 2 | Věta 73 (výpočet reziduí)
+f, g holomorfní v prstencovém okolí a.
+(i) f má v a pól násobnosti m ⇒ Res(f, a) = (1/(m−1)!) lim_{z→a} (f(z)(z − a)^m)^{(m−1)}.
+(ii) f, g holomorfní v a, g(a) = 0, g′(a) ≠ 0 ⇒ Res(f/g, a) = f(a)/g′(a).
+(iii) f holomorfní v a, g pól násobnosti 1 ⇒ Res(fg, a) = f(a) Res(g, a).
+(iv) f holomorfní v a, g pól násobnosti m s hlavní částí c₁, …, c_m ⇒ Res(fg, a) = Σ_{k=1}^m f^{(k−1)}(a)/(k−1)! · cₖ.
+
+#k3-128 | K3 | thm | 3 3 4 2 | Jordanovo lemma
+Nechť 0 ≤ α < β ≤ π a f je spojitá na {z : arg z ∈ [α, β], |z| > R} s lim f(z) = 0 pro z → ∞, arg z ∈ [α, β]. Pro r > R nechť φᵣ(t) = re^{it}, t ∈ [α, β]. Pak pro každé x > 0
+lim_{r→∞} ∫_{φᵣ} f(z) e^{ixz} dz = 0.
+
+#k3-129 | K3 | brg | 3 3 5 3 | Reálný integrál přes rezidua
+? Jak spočítat ∫₀^∞ cos x/(x² + 1) dx?
+Integruj e^{iz}/(z² + 1) přes [−r, r] a horní půlkružnici. Uvnitř je jediný pól i: Res = e^{−1}/(2i) (Věta 73(ii)). Reziduová věta dává 2πi · e^{−1}/(2i) = π/e; integrál přes oblouk → 0 (Jordanovo lemma). Tedy ∫_{−∞}^{∞} cos x/(x² + 1) = π/e a ∫₀^∞ = π/(2e).
+Podobně ∫_{−∞}^{∞} dx/(x² + 1)² = π/2, ∫₀^{2π} dx/(2 + cos x) = 2π/√3.
+
+#k3-130 | K3 | def | 3 4 4 1 | Laurentova řada, mezikruží
+Laurentova řada o středu a: Σ_{n=−∞}^{∞} aₙ(z − a)ⁿ; regulární část Σ_{n≥0}, hlavní část Σ_{n≤−1}. Řada konverguje, konvergují-li obě části.
+Mezikruží P(a, r, R) = {z : r < |z − a| < R}.
+Tvrzení: existují r, R ∈ [0, ∞] tak, že regulární část konverguje absolutně pro |z − a| < R (diverguje pro > R) a hlavní část pro |z − a| > r (diverguje pro < r); je-li r < R, řada konverguje absolutně na P(a, r, R) a součet je tam holomorfní.
+
+#k3-131 | K3 | thm | 4 4 5 1 | Věta 74 (Laurentův rozvoj v mezikruží)
+Nechť f je holomorfní v P(a, r, R), r < R. Pak f je na P(a, r, R) součtem Laurentovy řady Σ_{n=−∞}^{∞} aₙ(z − a)ⁿ, která tam konverguje; koeficienty jsou jednoznačné:
+aₙ = (1/2πi) ∫_{φ_ρ} f(z)/(z − a)^{n+1} dz, n ∈ ℤ,
+kde ρ ∈ (r, R) je libovolné a φ_ρ kladně orientovaná kružnice o středu a a poloměru ρ.
+(Oprava: ve skriptu sčítání od n = 0.)
+
+#k3-132 | K3 | thm | 4 4 5 1 | Věta 75 (singularity pomocí Laurentovy řady)
+Nechť f je holomorfní v D′(a, R) s Laurentovou řadou Σ aₙ(z − a)ⁿ. Pak
+(i) odstranitelná singularita ⇔ aₙ = 0 pro všechna n < 0;
+(ii) pól násobnosti m ⇔ a_{−m} ≠ 0 a aₙ = 0 pro n < −m;
+(iii) podstatná singularita ⇔ aₙ ≠ 0 pro nekonečně mnoho n < 0.
+
+#k3-133 | K3 | bld | 5 5 5 2 | Stavba Cauchyovy teorie
+? Jaký je řetězec od Cauchyovy věty pro trojúhelník k Liouvilleově větě a základní větě algebry?
+1. Cauchy pro trojúhelník (V52): ∫_{∂△} f = 0.
+2. Konvexní Ω (V53): f má primitivní funkci, ∫_γ f = 0.
+3. Cauchyův vzorec (V54): f(z)Ind = (1/2πi)∫ f(ξ)/(ξ − z).
+4. Rozvoj do mocninné řady (V55) ⇒ f′ ∈ H, derivace všech řádů.
+5. Cauchyovy odhady (V63) ⇒ Liouville (V60) ⇒ základní věta algebry (V62).
+6. Větve: jednoznačnost (V57), max. modulu (V61), otevřené zobrazení (V67); globálně: index, cykly (V69), rezidua (V72).
+
+#k3-134 | K3 | bld | 5 5 5 4 | Stavba teorie Hilbertových prostorů
+? Jaký je řetězec od skalárního součinu k izomorfismu L²(𝕋) ≅ ℓ²(ℤ)?
+1. Skalární součin ⇒ norma, Schwarz, metrika; + úplnost = Hilbertův prostor.
+2. Rovnoběžníkové pravidlo ⇒ prvek s nejmenší normou v uzavřené konvexní E (V24).
+3. ⇒ Ortogonální projekce na uzavřený podprostor (V25) ⇒ Rieszova reprezentace (V26).
+4. Ortonormální množiny: nejlepší aproximace (V27), Bessel + Riesz–Fischer (V28).
+5. Maximalita ⇔ hustý obal ⇔ Parseval (V29); existence báze (V30, Hausdorff) ⇒ H ≅ ℓ²(A).
+6. Aplikace: {e^{int}} je báze L²(𝕋) ⇒ Fourierova řada konverguje v L² a L²(𝕋) ≅ ℓ²(ℤ).
+
+#k3-135 | K3 | bld | 5 5 5 2 | Baireova věta a její důsledky
+? Které velké věty funkcionální analýzy stojí na Baireově větě a co každá říká?
+Baire (V32): v úplném metrickém prostoru je spočetný průnik hustých otevřených množin hustý.
+⇒ Banach–Steinhaus (V33): rodina omezených operátorů je buď stejnoměrně omezená, nebo bodově neomezená na husté G_δ.
+⇒ Otevřené zobrazení (V34): omezené lineární na mezi Banachovými prostory je otevřené.
+⇒ Spojitost inverze (V35): prostá omezená lineární bijekce má omezenou inverzi.
+Aplikace: existence spojité funkce s divergentní Fourierovou řadou v 0.
+Úplnost (Banachovost) je ve všech podstatná.
+
+#k3-136 | K3 | bld | 5 5 5 5 | Stavba Fourierovy transformace
+? Jak se buduje Fourierova transformace od L¹ k L²?
+1. L¹: f̂(t) = ∫ f e^{−ixt} dm; posuny/modulace/škálování (V42); konvoluce ↦ součin, derivace ↦ násobení it (V43–44).
+2. f̂ ∈ C₀, ‖f̂‖_∞ ≤ ‖f‖₁ (V45); gaussovka je pevný bod.
+3. Inverze pro f, f̂ ∈ L¹ (V46) ⇒ jednoznačnost.
+4. f ∈ L¹ ∩ L² ⇒ ‖f̂‖₂ = ‖f‖₂; rozšíření na L² limitou (fχ_(−N,N))^.
+5. Plancherel a Parseval na L² (V47): Fourierova transformace je unitární na L².

@@ -1,0 +1,359 @@
+#k2-01 | K2 | def | 2 4 3 2 | Diferenciální rovnice, řešení, maximální řešení
+Diferenciální rovnice: F(y^(n), y^(n−1), …, y′, y, x) = 0, F reálná funkce n + 2 proměnných.
+Řešení: reálná y na neprázdném otevřeném intervalu I, která má v každém bodě I vlastní n-tou derivaci a splňuje rovnici v každém bodě I.
+Řešení y je maximální, pokud neexistuje řešení z s D(y) ⊊ D(z), které se na D(y) shoduje s y.
+
+#k2-02 | K2 | thm | 2 4 3 1 | Věta 1.1 (lepení řešení)
+Nechť G ⊂ ℝ², [a, A] ∈ G, δ, η > 0, (a − δ, a + η) × {A} ⊂ G, F: G → ℝ spojitá. Nechť y_l řeší y′ = F(x, y) na (a − δ, a), y_r na (a, a + η) a lim_{x→a−} y_l = lim_{x→a+} y_r = A.
+Pak y = y_l na (a − δ, a), y(a) = A, y = y_r na (a, a + η) je řešením na (a − δ, a + η).
+(Důkaz: věta o limitě derivace: y′₋(a) = y′₊(a) = F(a, A).)
+
+#k2-03 | K2 | def | 3 4 5 2 | Rovnice se separovanými proměnnými – algoritmus
+y′ = g(y)h(x), g, h spojité.
+(a) Maximální otevřené intervaly I ⊆ D(h).
+(b) Nulové body g: g(c) = 0 ⇒ y ≡ c je (singulární/stacionární) řešení.
+(c) Maximální otevřené intervaly J, kde g ≠ 0.
+(d) Na I × J: y′/g(y) = h(x); H primitivní k h, G primitivní k 1/g; G(y(x)) = H(x) + c.
+(e) Pro c ∈ ℝ maximální otevřené intervaly v {x ∈ I : H(x) + c ∈ G(J)}; tam y = G⁻¹(H(x) + c) (G je ryze monotónní).
+(f) Z řešení z (e) a (b) slepíme maximální řešení (Věta 1.1).
+
+#k2-04 | K2 | thm | 3 4 4 1 | Věta 1.2 (řešení rovnice se separovanými proměnnými)
+Nechť a < b, c < d (v ℝ*), [x₀, y₀] ∈ (a, b) × (c, d), h: (a, b) → ℝ spojitá, g: (c, d) → ℝ spojitá a nenulová. H(x) = ∫_{x₀}^x h, G(y) = ∫_{y₀}^y 1/g.
+Pak existuje právě jedno maximální řešení y rovnice y′ = g(y)h(x) s y(x₀) = y₀. Jeho definiční interval I je maximální ze všech (x₀ − δ, x₀ + η) ⊂ (a, b) s H(x) ∈ G((c, d)) pro x ∈ I.
+
+#k2-05 | K2 | thm | 4 5 5 4 | Lineární rovnice 1. řádu – metoda a Věta 1.3
+y′ + p(x)y = q(x), p, q spojité na (a, b).
+1. Homogenní: y = K e^{−P(x)}, K ∈ ℝ, P primitivní k p.
+2. Obecné: y = y_p + K e^{−P(x)}; je-li c(x) primitivní k q(x)e^{P(x)}, pak y_p = c(x)e^{−P(x)} (variace konstanty).
+3. y(x₀) = y₀: K = (y₀ − y_p(x₀))e^{P(x₀)}.
+Věta 1.3: pro x₀ ∈ (a, b), y₀ ∈ ℝ existuje právě jedno maximální řešení s y(x₀) = y₀.
+(Odvození metody bude zkoušeno.)
+
+#k2-06 | K2 | thm | 3 5 4 2 | Věta 1.4 (existence pro lineární rovnice 2. řádu)
+y″ + p(x)y′ + q(x)y = r(x), p, q, r spojité na (a, b).
+Pro t₀ ∈ (a, b), z₀, z₁ ∈ ℝ existuje právě jedno maximální řešení s y(t₀) = z₀, y′(t₀) = z₁; je definováno na celém (a, b).
+
+#k2-07 | K2 | thm | 4 5 5 2 | Věta 1.5 (struktura řešení lineární rovnice 2. řádu)
+(i) Řešení homogenní rovnice y″ + py′ + qy = 0 tvoří vektorový podprostor C²((a, b)) dimenze 2.
+(ii) Je-li y_p partikulární řešení nehomogenní rovnice, je obecné řešení {y_h + y_p : y_h řeší homogenní rovnici}.
+Důkaz (i): L(y) = (y(x₀), y′(x₀)) je lineární bijekce V → ℝ² (Věta 1.4), tedy dim V = 2.
+Báze = fundamentální systém; obecné řešení y_p + C₁y₁ + C₂y₂.
+
+#k2-08 | K2 | thm | 3 4 5 1 | Věta 1.6 (Wronského determinant)
+Nechť y₁, y₂ řeší y″ + py′ + qy = 0 na (a, b). Ekvivalentní:
+(i) y₁, y₂ jsou lineárně nezávislé;
+(ii) W(x) = det[[y₁, y₂], [y₁′, y₂′]] je nenulový alespoň v jednom bodě (a, b) (pak je nenulový všude).
+Klíč důkazu: nulový W v x₀ ⇒ netriviální αy₁ + βy₂ s nulovou počáteční podmínkou ⇒ ≡ 0 z jednoznačnosti.
+
+#k2-09 | K2 | thm | 3 4 4 1 | Věta 1.7 (variace konstant)
+Nechť y₁, y₂ je fundamentální systém y″ + py′ + qy = 0. Existují-li c₁, c₂ s vlastní derivací na (a, b) splňující
+c₁′y₁ + c₂′y₂ = 0,
+c₁′y₁′ + c₂′y₂′ = r,
+pak y_p = c₁y₁ + c₂y₂ řeší y″ + py′ + qy = r.
+
+#k2-10 | K2 | thm | 3 4 5 3 | Věta 1.8 (fundamentální systém pro konstantní koeficienty)
+y″ + py′ + qy = 0, p, q ∈ ℝ; charakteristický polynom χ(λ) = λ² + pλ + q, kořeny λ₁, λ₂.
+(i) různé reálné: e^{λ₁x}, e^{λ₂x};
+(ii) λ₁ = λ₂: e^{λ₁x}, x e^{λ₁x};
+(iii) λ₁,₂ = α ± βi: e^{αx} sin(βx), e^{αx} cos(βx).
+(Ověření: y″ + py′ + qy = e^{λx}χ(λ) = 0; Wronskián (λ₂ − λ₁)e^{(λ₁+λ₂)x} ≠ 0.)
+
+#k2-11 | K2 | thm | 2 3 5 1 | Věta 1.9 (speciální pravá strana)
+Je-li r(x) = e^{ax}(P(x) cos bx + Q(x) sin bx), a, b ∈ ℝ, P, Q polynomy, existuje řešení y″ + py′ + qy = r ve tvaru
+y_p = x^m e^{ax}(R(x) sin bx + S(x) cos bx),
+kde st R, st S ≤ max{st P, st Q} a m je násobnost a + bi jako kořene charakteristického polynomu.
+
+#k2-12 | K2 | brg | 2 2 3 4 | Aplikace lineárních ODR 1. řádu
+? Jaký společný tvar mají Malthusův model, radioaktivní rozpad a lineární dietní model?
+Malthus: p′ = ap ⇒ p(t) = p(0)e^{at}. Rozpad: M′ = −aM ⇒ M(t) = M(0)e^{−at}, poločas T = log 2 / a.
+Dieta: w′ = (c − 35w)/7000 ⇒ w(t) = c/35 + (w(0) − c/35)e^{−0.005t} – exponenciální relaxace k rovnovážnému stavu.
+Ve financích totéž: spojité úročení V′ = rV ⇒ V(t) = V(0)e^{rt}.
+
+#k2-13 | K2 | def | 3 5 4 2 | Bodová a stejnoměrná konvergence
+fₙ → f bodově na E: ∀x ∈ E ∀ε > 0 ∃n₀ ∀n ≥ n₀: |fₙ(x) − f(x)| < ε.
+fₙ ⇉ f stejnoměrně na E: ∀ε > 0 ∃n₀ ∀x ∈ E ∀n ≥ n₀: |fₙ(x) − f(x)| < ε.
+Tvrzení 2.1: stejnoměrná konvergence ⇒ bodová. Pro řady totéž přes částečné součty.
+
+#k2-14 | K2 | thm | 3 5 5 1 | Věta 2.2 (kritérium stejnoměrné konvergence)
+Nechť σₙ = sup_{x∈E} |fₙ(x) − f(x)|. Pak fₙ ⇉ f na E právě tehdy, když lim σₙ = 0.
+
+#k2-15 | K2 | brk | 3 4 4 1 | Bodově, ale ne stejnoměrně
+? Proč fₙ(x) = xⁿ na [0, 1] nekonverguje stejnoměrně?
+Bodová limita: f = 0 na [0, 1), f(1) = 1. Pro xₙ = 2^{−1/n} je |fₙ(xₙ) − f(xₙ)| = 1/2, tedy σₙ ≥ 1/2 ↛ 0.
+Navíc limita je nespojitá, ačkoli všechna fₙ jsou spojitá – což by stejnoměrná konvergence vyloučila (Věta 2.3).
+
+#k2-16 | K2 | thm | 4 5 5 2 | Věta 2.3 (zachování spojitosti při stejnoměrné konvergenci)
+Nechť fₙ jsou reálné spojité funkce na neprázdné E ⊂ ℝ a fₙ ⇉ f na E. Pak f je spojitá.
+Důkaz: |f(x) − f(a)| ≤ |f(x) − f_{n₀}(x)| + |f_{n₀}(x) − f_{n₀}(a)| + |f_{n₀}(a) − f(a)| < 3ε.
+Věta 2.5: totéž pro součet stejnoměrně konvergentní řady spojitých funkcí.
+
+#k2-17 | K2 | thm | 3 5 5 2 | Věta 2.4 (Weierstrassovo kritérium)
+Nechť Σ fₙ je řada reálných funkcí na E, σₙ = sup_{x∈E} |fₙ(x)|. Je-li Σ σₙ < ∞, pak Σ fₙ konverguje stejnoměrně na E.
+
+#k2-18 | K2 | thm | 3 4 4 1 | Věta 2.6 (prohození limit)
+Je-li Σ fₙ řada spojitých reálných funkcí na omezeném (a, b), stejnoměrně konvergentní na (a, b), a pro každé n existuje vlastní lim_{x→a+} fₙ(x), pak
+Σ lim_{x→a+} fₙ(x) = lim_{x→a+} Σ fₙ(x).
+
+#k2-19 | K2 | thm | 3 5 5 2 | Věta 2.7 (záměna sumy a derivace)
+Nechť fₙ jsou reálné spojité na omezeném (a, b) a
+1. fₙ má vlastní derivaci na (a, b),
+2. existuje x₀ ∈ (a, b), v němž Σ fₙ(x₀) konverguje,
+3. Σ fₙ′ konverguje stejnoměrně na (a, b).
+Pak Σ fₙ konverguje stejnoměrně na (a, b) a (Σ fₙ)′(x) = Σ fₙ′(x).
+(Stejnoměrnost se vyžaduje pro řadu derivací, ne pro původní řadu.)
+
+#k2-20 | K2 | thm | 3 4 4 1 | Věta 2.8 (záměna sumy a integrálu)
+Nechť fₙ jsou reálné spojité na omezeném (a, b), každá má konvergentní Newtonův integrál a Σ fₙ ⇉ f na (a, b). Pak f má konvergentní Newtonův integrál a
+Σ (N)∫_a^b fₙ = (N)∫_a^b Σ fₙ.
+
+#k2-21 | K2 | thm | 4 5 5 3 | Věta 2.9 (poloměr konvergence mocninné řady)
+Pro Σ aₙ(x − a)ⁿ existuje právě jedno ϱ ∈ [0, ∞] takové, že řada absolutně konverguje pro |x − a| < ϱ a diverguje pro |x − a| > ϱ;
+ϱ = 1 / limsup |aₙ|^{1/n} (1/0 = ∞, 1/∞ = 0).
+Fakt 2.10: existuje-li lim a_{n+1}/aₙ (aₙ ≥ 0), existuje i lim aₙ^{1/n} a rovnají se.
+
+#k2-22 | K2 | thm | 4 5 5 3 | Věta 2.11 (derivace a integrace mocninné řady)
+Nechť ϱ je poloměr konvergence Σ aₙ(x − a)ⁿ. Řady Σ n aₙ(x − a)^{n−1} a Σ aₙ/(n+1) (x − a)^{n+1} mají týž poloměr ϱ. Pro |x − a| < ϱ a f(x) = Σ aₙ(x − a)ⁿ:
+1. f′(x) = Σ n aₙ(x − a)^{n−1};
+2. Σ aₙ/(n+1) (x − a)^{n+1} je primitivní k f na (a − ϱ, a + ϱ).
+Speciálně f^(n)(a) = n! aₙ. (Důkaz 1. bude zkoušen.)
+
+#k2-23 | K2 | thm | 3 4 5 2 | Věta 2.12 (Abelova)
+Nechť ϱ ∈ (0, ∞) je poloměr konvergence Σ aₙ(x − a)ⁿ.
+(a) Konverguje-li Σ aₙϱⁿ, pak lim_{x→(a+ϱ)−} Σ aₙ(x − a)ⁿ = Σ aₙϱⁿ.
+(b) Konverguje-li Σ aₙ(−ϱ)ⁿ, pak lim_{x→(a−ϱ)+} Σ aₙ(x − a)ⁿ = Σ aₙ(−ϱ)ⁿ.
+(Použití: Σ (−1)ⁿ⁺¹/n = log 2 z rozvoje log(1 + x) v x → 1−.)
+
+#k2-24 | K2 | def | 4 5 4 4 | Algebra, σ-algebra, měřitelný prostor
+Systém 𝒜 podmnožin X je algebra, pokud ∅, X ∈ 𝒜; E ∈ 𝒜 ⇒ X \ E ∈ 𝒜; E₁, E₂ ∈ 𝒜 ⇒ E₁ ∪ E₂ ∈ 𝒜.
+σ-algebra navíc: Eₙ ∈ 𝒜 ⇒ ⋃ Eₙ ∈ 𝒜. (X, 𝒜) je měřitelný prostor, prvky 𝒜 měřitelné množiny.
+Tvrzení 3.1: algebra je uzavřená na konečné, σ-algebra na spočetné průniky (De Morgan).
+
+#k2-25 | K2 | def | 5 5 4 5 | Míra, prostor s mírou
+μ: 𝒜 → [0, ∞] je míra, pokud μ(∅) = 0 a pro po dvou disjunktní Eₙ ∈ 𝒜: μ(⋃ Eₙ) = Σ μ(Eₙ) (σ-aditivita).
+(X, 𝒜, μ) je prostor s mírou. Příklad: počítací míra.
+μ je úplná, pokud každá podmnožina množiny míry nula je měřitelná.
+
+#k2-26 | K2 | thm | 4 5 5 4 | Věta 3.2 (vlastnosti míry)
+1. A ⊂ B ⇒ μ(A) ≤ μ(B); je-li μ(B \ A) < ∞, pak μ(A) = μ(B) − μ(B \ A).
+2. μ(⋃ Aₙ) ≤ Σ μ(Aₙ) (σ-subaditivita).
+3. Aₙ rostoucí ⇒ μ(⋃ Aₙ) = lim μ(Aₙ) (spojitost zdola).
+4. Aₙ klesající, μ(A₁) < ∞ ⇒ μ(⋂ Aₙ) = lim μ(Aₙ) (spojitost shora).
+(Důkaz: zdisjunktnění Bₙ = Aₙ \ ⋃_{k<n} Aₖ.)
+
+#k2-27 | K2 | brk | 3 4 4 3 | Spojitost míry shora bez konečnosti
+? Proč Věta 3.2(4) požaduje μ(A₁) < ∞?
+Aₙ = [n, ∞) v ℝ s Lebesgueovou mírou: λ(Aₙ) = ∞ pro všechna n, ale ⋂ Aₙ = ∅, tedy λ(⋂ Aₙ) = 0 ≠ lim λ(Aₙ) = ∞. V důkazu se odčítá μ(A₁), což vyžaduje konečnost.
+
+#k2-28 | K2 | def | 4 5 4 2 | Vnější míra, Lebesgueova vnější míra
+Délka intervalu ℓ(I) = |b − a| (∞ pro neomezený); objem n-rozměrného intervalu ℓⁿ(Q) = ℓ(I₁)⋯ℓ(Iₙ).
+Vnější míra na X: ν: 𝒫(X) → [0, ∞], ν(∅) = 0, A ⊂ B ⇒ ν(A) ≤ ν(B), ν(⋃ Aₙ) ≤ Σ ν(Aₙ).
+Lebesgueova vnější míra: λ*(A) = inf{Σ ℓⁿ(Qⱼ) : Qⱼ n-rozměrné intervaly, ⋃ Qⱼ ⊃ A}.
+
+#k2-29 | K2 | def | 5 5 5 3 | Carathéodoryho měřitelnost a Věta 3.3
+Nechť ν je vnější míra na X. M ⊂ X je ν-měřitelná (podle Carathéodoryho), jestliže pro každou testovací T ⊂ X:
+ν(T) = ν(T ∩ M) + ν(T \ M).
+M(ν) = systém měřitelných množin.
+Věta 3.3: M(ν) je σ-algebra a A ↦ ν(A) na M(ν) je úplná míra.
+
+#k2-30 | K2 | def | 5 5 5 3 | Lebesgueova míra, borelovské množiny
+λⁿ = restrikce λ* na M(λ*) (Lebesgueova míra na ℝⁿ); prvky M(λ*) jsou lebesgueovsky měřitelné.
+B(ℝⁿ) = nejmenší σ-algebra obsahující otevřené množiny (borelovské množiny). Lemma 3.4: A, B borelovské ⇒ A × B borelovská.
+Tvrzení 3.5: borelovské ⊂ lebesgueovsky měřitelné; λⁿ je úplná; λⁿ(Q) = ℓⁿ(Q) pro intervaly; λⁿ je translačně invariantní.
+
+#k2-31 | K2 | bld | 5 5 5 3 | Konstrukce Lebesgueovy míry
+? Jak se od délky intervalu dostaneme k Lebesgueově míře? Co přináší každý krok?
+1. Objem intervalu ℓⁿ(Q) – jen pro intervaly.
+2. Lebesgueova vnější míra λ* = inf součtů objemů pokrytí – definovaná pro všechny množiny, ale jen σ-subaditivní, ne aditivní.
+3. Carathéodoryho kritérium ν(T) = ν(T ∩ M) + ν(T \ M) vybere „dobré“ množiny.
+4. Věta 3.3: M(λ*) je σ-algebra a λ* na ní je úplná (σ-aditivní) míra = λⁿ.
+5. Kontrola: borelovské množiny jsou měřitelné, λⁿ(Q) = ℓⁿ(Q), translační invariance (T3.5).
+Stejné schéma: Lebesgueova–Stieltjesova míra (ℓ nahradí φ(b) − φ(a)).
+
+#k2-32 | K2 | def | 4 5 4 4 | Měřitelné zobrazení, charakteristická funkce
+χ_A(x) = 1 pro x ∈ A, 0 jinak. {f ∈ M} = {x : f(x) ∈ M}.
+f: X → Y je (𝒜, 𝒜₂)-měřitelné, pokud {f ∈ E} ∈ 𝒜 pro každou E ∈ 𝒜₂ (pro X = ℝⁿ standardně B(ℝⁿ)).
+Věta 3.6: f: X → ℝ ∪ {±∞} s f⁻¹(I) ∈ 𝒜 pro každý otevřený interval I je měřitelná. (Důkaz: {E : f⁻¹(E) ∈ 𝒜} je σ-algebra obsahující otevřené množiny.)
+
+#k2-33 | K2 | thm | 3 5 4 2 | Tvrzení 3.7 (měřitelné funkce)
+(i) f spojitá na G ⊂ ℝⁿ ⇒ měřitelná.
+(ii) Monotónní f: ℝ → ℝ je měřitelná.
+(iii) χ_A je měřitelná pro A ∈ 𝒜.
+(iv) Složení měřitelných je měřitelné.
+(v) Součet, součin, podíl, max, min konečně mnoha měřitelných je měřitelné.
+(vi) sup fₙ, inf fₙ, limsup fₙ, liminf fₙ (a lim fₙ, existuje-li) jsou měřitelné.
+
+#k2-34 | K2 | def | 5 5 5 5 | Lebesgueův integrál
+f⁺ = max{f, 0}, f⁻ = max{−f, 0}; f = f⁺ − f⁻, |f| = f⁺ + f⁻. Rozklad E: konečně mnoho po dvou disjunktních Aⱼ ∈ 𝒜 s ⋃ Aⱼ = E.
+1. f ≥ 0: ∫_X f dμ = sup{Σ aⱼ μ(Aⱼ) : {Aⱼ} rozklad X, 0 ≤ aⱼ ≤ f na Aⱼ} (0 · ∞ = 0).
+2. Obecně ∫ f = ∫ f⁺ − ∫ f⁻, má-li rozdíl smysl.
+3. ∫_E f dμ = ∫_X f χ_{E∩D(f)} dμ.
+Konečný integrál ⇔ f ∈ L¹(E). „Skoro všude“ = až na množinu míry nula.
+
+#k2-35 | K2 | thm | 3 5 5 3 | Věta 3.8 (základní vlastnosti Lebesgueova integrálu)
+(i) ∫_X χ_E dμ = μ(E); (ii) aditivita přes rozklad E = D₁ ∪ D₂; (iii) linearita (má-li pravá strana smysl);
+(iv) ∫_E f = 0, je-li μ(E) = 0 nebo f = 0 s.v. na E;
+(v) ∫_E |f| < ∞ ⇒ |f| < ∞ s.v. na E;
+(vi) μ(E) < ∞, f omezená ⇒ ∫_E f konverguje, ∫_E |f| ≤ sup |f| · μ(E);
+(vii) ∫_E f konverguje ⇔ ∫_E |f| konverguje;
+(viii) f ≤ g s.v. ⇒ ∫ f ≤ ∫ g; (ix) |∫_E f| ≤ ∫_E |f|.
+(Důkazy (i) a (iv) zkoušeny.)
+
+#k2-36 | K2 | thm | 3 4 4 2 | Věty 3.9 a 3.10 (Newton, Riemann vs. Lebesgue)
+3.9: Je-li f nezáporná spojitá na (a, b), pak (N)∫_a^b f konverguje právě když konverguje Lebesgueův integrál; pak se rovnají.
+3.10: Je-li f riemannovsky integrovatelná na [a, b], pak Lebesgueův integrál konverguje a rovná se Riemannovu.
+(Moderní „integrál“ bez přívlastku = Lebesgueův.)
+
+#k2-37 | K2 | thm | 5 5 5 4 | Věta 3.12 (Fubiniova)
+Lemma 3.11: E ⊂ ℝⁿ, F ⊂ ℝᵐ měřitelné ⇒ E × F měřitelná, λ^{n+m}(E × F) = λⁿ(E)λᵐ(F).
+Řezy: E^{x,*} = {y : (x, y) ∈ E}, E^{*,y} = {x : (x, y) ∈ E}.
+Fubini: E ⊂ ℝ^{n+m} měřitelná, f: E → ℝ měřitelná a ∫_E f dλ^{n+m} má smysl. Pak
+∫_E f dλ^{n+m} = ∫_{ℝⁿ} (∫_{E^{x,*}} f(x, y) dλᵐ(y)) dλⁿ(x) = ∫_{ℝᵐ} (∫_{E^{*,y}} f(x, y) dλⁿ(x)) dλᵐ(y).
+Speciálně platí, je-li f ≥ 0 nebo je-li některý z integrálů |f| (celkový či dvojnásobné) konečný.
+
+#k2-38 | K2 | thm | 4 5 5 3 | Věta 3.13 (o substituci)
+Jacobiho matice φ = (φ₁, …, φₙ) ∈ C¹(G): (∂φᵢ/∂xⱼ(t)); φ je regulární, má-li v každém bodě hodnost n; J_φ(t) = jakobián.
+Věta: G ⊂ ℝⁿ otevřená, φ: G → ℝⁿ prosté regulární, f funkce na E ⊂ φ(G). Pak
+∫_E f(x) dλⁿ(x) = ∫_{φ⁻¹(E)} f(φ(t)) |J_φ(t)| dλⁿ(t),
+má-li alespoň jedna strana smysl.
+
+#k2-39 | K2 | thm | 3 4 5 2 | Věta 3.14 (zobecněné polární souřadnice)
+a, b > 0, G = {(r, α) : r > 0, α ∈ (−π, π)}, φ(r, α) = (ar cos α, br sin α). Pak φ je prosté regulární, |J_φ| = abr a
+∫_E f(x, y) dλ² = ∫_{G∩φ⁻¹(E)} abr · f(ar cos α, br sin α) dλ²(r, α).
+(Polopřímka (−∞, 0] × {0} mimo obraz má míru nula. Důkaz zkoušen.)
+
+#k2-40 | K2 | thm | 2 3 4 1 | Věty 3.15 a 3.16 (válcové a sférické souřadnice)
+Válcové: φ(r, α, z) = (ar cos α, br sin α, z), |J| = abr.
+Sférické: G = {r > 0, α ∈ (−π, π), β ∈ (−π/2, π/2)}, φ(r, α, β) = (ar cos α cos β, br sin α cos β, cr sin β), |J| = abc r² cos β.
+V obou případech prosté regulární a ∫_E f = ∫_{G∩φ⁻¹(E)} f(φ)|J|.
+
+#k2-41 | K2 | thm | 4 4 5 5 | Věta 3.17 (Gaussův integrál)
+∫₀^∞ e^{−x²} dx = √π / 2.
+Důkaz (zkoušen): I² = ∫∫_{(0,∞)²} e^{−(x²+y²)} (Fubini) = ∫₀^{π/2}∫₀^∞ r e^{−r²} dr dα (polární) = (π/2)(1/2) = π/4.
+
+#k2-42 | K2 | def | 3 4 4 4 | Lebesgueova–Stieltjesova funkce intervalu (LSFI) a Věta 3.18
+ℐ = intervaly (a, b], −∞ < a ≤ b < ∞. m: ℐ → [0, ∞) je LSFI, jestliže a ≤ b ≤ c ⇒ m((a, c]) = m((a, b]) + m((b, c]) a b ↦ m((a, b]) je zprava spojitá na [a, ∞).
+Věta 3.18: m je LSFI ⇔ existuje zprava spojitá neklesající φ: ℝ → ℝ s m((a, b]) = φ(b) − φ(a). (Důkaz: φ(x) = m((0, x]) pro x ≥ 0, −m((x, 0]) pro x < 0.)
+
+#k2-43 | K2 | def | 3 4 4 5 | Lebesgueova–Stieltjesova míra a integrál
+m*(A) = inf{Σ m(Iⱼ) : Iⱼ ∈ ℐ, ⋃ Iⱼ ⊃ A} je vnější míra (L3.19); restrikce na M(m*) je Lebesgueova–Stieltjesova míra; Věta 3.20: úplná, borelovské množiny měřitelné, μ = m na ℐ.
+μ_φ = LS míra generovaná zprava spojitou neklesající φ (pro φ(x) = x Lebesgueova míra).
+(LS)∫_a^b f dφ = ∫_{(a,b]} f dμ_φ. Pro obecné neklesající φ bereme φ̃(x) = φ(x+).
+(Oprava: ve skriptu „φ(b) − φ(b)“ místo φ(b) − φ(a).)
+
+#k2-44 | K2 | thm | 3 4 5 4 | Fakt 3.23 (míra intervalů pro μ_φ)
+φ neklesající, a < b:
+(i) μ_φ((a, b]) = φ(b+) − φ(a+);
+(ii) μ_φ({b}) = φ(b+) − φ(b−) (skok);
+(iii) μ_φ([a, b]) = φ(b+) − φ(a−);
+(iv) μ_φ([a, b)) = φ(b−) − φ(a−);
+(v) μ_φ((a, b)) = φ(b−) − φ(a+).
+(Důkaz zkoušen: (ii) spojitostí míry shora, zbytek rozklady.)
+
+#k2-45 | K2 | thm | 3 3 4 3 | Věty 3.21 a 3.22 (RS vztah, per partes)
+3.21: g: [a, b] → ℝ zprava spojitá neklesající; má-li f Riemannův–Stieltjesův integrál vzhledem ke g, má i LS integrál podle μ_g přes (a, b] a rovnají se.
+3.22 (per partes): f, g: [a, b] → ℝ zprava spojité neklesající ⇒
+∫_a^b f(x) dg(x) = [fg]_a^b − ∫_a^b g(x−) df(x).
+
+#k2-46 | K2 | brk | 3 3 4 2 | LS integrál existuje, RS ne
+? Uveď funkci, která má Lebesgueův–Stieltjesův integrál, ale ne Riemannův–Stieltjesův.
+f = χ_{{1}} na [0, 1] (f(1) = 1, jinak 0): (LS)∫₀¹ f df = 1 (skok v 1 nese míru 1 a f(1) = 1), ale (RS)∫₀¹ f df neexistuje – f a integrátor mají společný bod nespojitosti.
+
+#k2-47 | K2 | thm | 3 4 5 4 | Věta 3.24 (pravidla pro LS integrál)
+φ = rozdíl omezených neklesajících funkcí (omezená variace), f omezená měřitelná.
+1. Aditivita přes disjunktní rozklad intervalu.
+2. Linearita v integrátoru: φ = Σ cⱼgⱼ ⇒ ∫ f dφ = Σ cⱼ ∫ f dgⱼ.
+3. φ spojitá v c ⇒ ∫_a^c = ∫_{(a,c)}, ∫_c^b = ∫_{[c,b]}.
+4. φ konstantní na otevřeném I ⇒ ∫_I f dφ = 0.
+5. ∫_{[c,c]} f dφ = f(c)(φ(c+) − φ(c−)).
+6. f ∈ C(I), φ ∈ C¹(I) ⇒ ∫_I f dφ = ∫_I f φ′ dx.
+
+#k2-48 | K2 | thm | 3 4 5 3 | Známé integrály (konvergence)
+∫₂^∞ dx/(xᵖ (log x)^q) konverguje ⇔ p > 1, nebo p = 1 a q > 1. (Důkaz zkoušen.)
+∫₀^{1/2} dx/(xᵖ |log x|^q) konverguje ⇔ p < 1, nebo p = 1 a q > 1.
+∫₀^∞ e^{−x} x^{s−1} (log x)^k dx konverguje ⇔ s > 0 (k ∈ ℕ ∪ {0}). (Důkaz zkoušen.)
+
+#k2-49 | K2 | thm | 3 4 4 3 | Věta 3.25 (stejnoměrná konvergence a integrál)
+E ∈ 𝒜, fⱼ měřitelné, fⱼ ⇉ f na E, μ(E) < ∞ a ∫_E f dμ existuje. Pak lim_j ∫_E fⱼ dμ = ∫_E f dμ.
+
+#k2-50 | K2 | thm | 5 5 5 4 | Věta 3.26 (Leviho věta o monotónní konvergenci)
+E ∈ 𝒜, fⱼ měřitelné, {fⱼ} bodově konverguje na E, ∫_E f₁ dμ > −∞ a f₁ ≤ f₂ ≤ ⋯. Pak
+∫_E lim fⱼ dμ = lim ∫_E fⱼ dμ.
+
+#k2-51 | K2 | thm | 5 5 5 5 | Věta 3.27 (Lebesgueova věta o majorizované konvergenci)
+E ∈ 𝒜, fⱼ měřitelné, {fⱼ} konverguje bodově skoro všude na E a existuje integrovatelná g (majoranta) s |fⱼ(x)| ≤ g(x) pro všechna j, x. Pak
+∫_E lim fⱼ dμ = lim ∫_E fⱼ dμ.
+
+#k2-52 | K2 | brk | 4 5 5 3 | Bez majoranty
+? Najdi fⱼ → 0 bodově s ∫ fⱼ ↛ 0. Který předpoklad Lebesgueovy věty selhává?
+fⱼ = j · χ_(0, 1/j) na (0, 1): fⱼ(x) → 0 pro každé x, ale ∫ fⱼ = 1. Neexistuje integrovatelná majoranta (sup_j fⱼ ≈ 1/x není integrovatelná na (0, 1)). Hmota se koncentruje do bodu.
+Také fⱼ = χ_(j, j+1) na ℝ: hmota uteče do nekonečna.
+
+#k2-53 | K2 | thm | 4 5 5 3 | Lebesgueova věta pro řady a postačující podmínky
+Důsledek: Σ fⱼ konverguje s.v. na E a |Σ_{j≤N} fⱼ| ≤ g integrovatelná pro všechna N ⇒ ∫_E Σ fⱼ = Σ ∫_E fⱼ.
+Postačí kterákoli z podmínek:
+1. fⱼ = a qʲ, |q| < 1, ∫_E a/(1 − q) konverguje;
+2. Σ ∫_E |fⱼ| < ∞ nebo ∫_E Σ |fⱼ| < ∞;
+3. fⱼ = (−1)ʲhⱼ, h₁ ≥ h₂ ≥ ⋯ ≥ 0, hⱼ → 0, ∫_E h₁ < ∞.
+(Důkaz zkoušen.)
+
+#k2-54 | K2 | thm | 4 5 5 4 | Věta 3.28 (spojitost integrálu závislého na parametru)
+E ∈ 𝒜, a ∈ ℝⁿ, U otevřená ∋ a, f: U × E → ℝ:
+1. pro s.v. x ∈ E je t ↦ f(t, x) spojitá v a;
+2. pro všechna t je x ↦ f(t, x) měřitelná;
+3. existuje integrovatelná g s |f(t, x)| ≤ g(x) pro všechna t, x.
+Pak F(t) = ∫_E f(t, x) dμ(x) je definována na U a spojitá v a. (Důkaz zkoušen: Heine + Lebesgue.)
+
+#k2-55 | K2 | thm | 4 5 5 5 | Věta 3.29 (derivace integrálu závislého na parametru)
+E ∈ 𝒜, I ⊂ ℝ otevřený omezený interval, f: I × E → ℝ:
+1. pro s.v. x má t ↦ f(t, x) vlastní derivaci na I;
+2. x ↦ f(t, x) měřitelná pro všechna t;
+3. |∂f/∂t(t, x)| ≤ g(x) s g integrovatelnou;
+4. pro nějaké t₀ je x ↦ f(t₀, x) integrovatelná.
+Pak F(t) = ∫_E f(t, x) dμ má vlastní derivaci na I a F′(t) = ∫_E ∂f/∂t(t, x) dμ(x).
+
+#k2-56 | K2 | thm | 4 4 5 5 | Funkce Gamma (definice a Věta 3.30)
+Γ(s) = ∫₀^∞ e^{−x} x^{s−1} dx, s > 0.
+1. Γ(s) ∈ (0, ∞); 2. Γ(1) = 1, Γ(s + 1) = sΓ(s), Γ(n + 1) = n!;
+3. Γ ∈ C^k(0, ∞), Γ^(k)(s) = ∫ e^{−x}x^{s−1}(log x)^k dx;
+4. Γ je ryze konvexní (Γ″ > 0);
+5. lim_{s→0+} Γ = lim_{s→∞} Γ = +∞;
+6. Γ(1/2) = √π.
+(Důkaz zkoušen.)
+
+#k2-57 | K2 | thm | 3 4 5 4 | Funkce Beta (definice a Věta 3.31)
+B(p, q) = ∫₀¹ x^{p−1}(1 − x)^{q−1} dx, p, q > 0.
+1. B ∈ (0, ∞); 2. pB(p, q + 1) = qB(p + 1, q);
+3. B(p, q) = ∫₀^∞ t^{p−1}/(1 + t)^{p+q} dt = 2∫₀^{π/2} (cos α)^{2p−1}(sin α)^{2q−1} dα;
+4. B(p, q) = Γ(p)Γ(q)/Γ(p + q) (symetrie);
+5. B ∈ C^k;
+6. pro s ∈ (0, 1): Γ(s)Γ(1 − s) = ∫₀^∞ t^{s−1}/(1 + t) dt = π / sin(πs).
+
+#k2-58 | K2 | thm | 3 3 5 2 | Věta 3.32 (objem n-rozměrné koule) a Stirling
+λⁿ(B(0, R)) = π^{n/2} Rⁿ / Γ(1 + n/2). (Důkaz bude zkoušen.)
+Věta 3.33 (Stirlingův vzorec): lim_{s→∞} Γ(s + 1) / (√s (s/e)^s) = √(2π).
+Důsledek: λⁿ(B(0, 1)) → 0 pro n → ∞.
+
+#k2-59 | K2 | def | 4 4 4 5 | σ-konečnost, absolutní spojitost, hustota
+μ je σ-konečná, existují-li Aₙ s μ(Aₙ) < ∞ a ⋃ Aₙ = X.
+ν ≪ μ (ν absolutně spojitá vzhledem k μ): μ(E) = 0 ⇒ ν(E) = 0 pro všechna E ∈ 𝒜.
+Pro nezápornou měřitelnou f je ν(E) = ∫_E f dμ míra s hustotou f; f = dν/dμ (Radonova–Nikodýmova derivace).
+
+#k2-60 | K2 | thm | 5 4 5 5 | Věta 3.34 (Radonova–Nikodýmova)
+Nechť μ a ν jsou σ-konečné míry na (X, 𝒜) a ν ≪ μ. Pak existuje právě jedna (až na modifikaci na množině μ-míry nula) μ-měřitelná f s
+ν(E) = ∫_E f dμ, E ∈ 𝒜, tj. f = dν/dμ.
+Je-li ν konečná, je f μ-integrovatelná.
+
+#k2-61 | K2 | thm | 4 4 4 5 | Věta 3.35 (integrace vzhledem k hustotě)
+μ σ-konečná, ν konečná, ν ≪ μ, f = dν/dμ. Pak pro E ∈ 𝒜 a měřitelnou g:
+∫_E g dν = ∫_E g f dμ,
+má-li alespoň jedna strana smysl.
+
+#k2-62 | K2 | tf | 3 4 4 2 | Bodová limita spojitých funkcí
+? Bodová limita spojitých fₙ na [0, 1] je spojitá.
+! N
+fₙ(x) = xⁿ: limita je 0 na [0, 1) a 1 v bodě 1. Spojitost zachovává stejnoměrná konvergence (Věta 2.3), bodová ne.
+
+#k2-63 | K2 | tf | 3 4 4 2 | Leviho věta bez monotonie
+? fⱼ ≥ 0 měřitelné, fⱼ → f bodově ⇒ ∫ fⱼ → ∫ f.
+! N
+Bez monotonie (Levi) nebo majoranty (Lebesgue) neplatí: fⱼ = χ_(j, j+1) ≥ 0, fⱼ → 0, ∫ fⱼ = 1. Platí jen Fatouova nerovnost ∫ f ≤ liminf ∫ fⱼ (není v přednášce).

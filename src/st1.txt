@@ -1,0 +1,210 @@
+#st-01 | ST | def | 3 5 4 4 | Náhodný výběr, model, parametr
+Def 1.1: X₁, …, Xₙ nezávislé stejně rozdělené náhodné veličiny s distribuční funkcí F₀ = náhodný výběr z F₀; n = rozsah výběru.
+Def 1.2: model = předem stanovená množina rozdělení 𝓕, do níž patří neznámé F₀. Parametr θ₀ = t(F₀) (funkcionál).
+Neparametrický model: nelze popsat konečně mnoha parametry (např. všechna rozdělení s konečným rozptylem). Parametrický: hustoty f(x; θ), θ ∈ Θ ⊆ ℝᵏ.
+
+#st-02 | ST | def | 3 5 4 3 | Statistika, výběrový průměr a rozptyl
+Def 1.3: statistika = libovolná měřitelná funkce S(X) pozorování; je to náhodná veličina (vektor).
+Def 1.4: X̄ₙ = (1/n) Σ Xᵢ; Sₙ² = 1/(n − 1) Σ (Xᵢ − X̄ₙ)² (n ≥ 2).
+Výpočetně: Sₙ² = n/(n − 1) · ((1/n)Σ Xᵢ² − X̄ₙ²).
+
+#st-03 | ST | thm | 5 5 5 5 | Věta 1.1 (vlastnosti průměru)
+Nechť var Xᵢ < ∞, μ = E Xᵢ, σ² = var Xᵢ. Pak
+(i) E X̄ₙ = μ, var X̄ₙ = σ²/n;
+(ii) X̄ₙ →ᴾ μ (zákon velkých čísel);
+(iii) √n(X̄ₙ − μ) →ᴰ N(0, σ²) (centrální limitní věta).
+Za normality navíc přesně X̄ₙ ∼ N(μ, σ²/n).
+
+#st-04 | ST | thm | 4 4 5 4 | Věta 1.2 (vlastnosti výběrového rozptylu)
+V modelu L²:
+(i) Sₙ² →ᴾ σ²; (ii) E Sₙ² = σ²;
+(iii) v L⁴: √n(Sₙ² − σ²) →ᴰ N(0, σ⁴(γ₂ − 1)), γ₂ = špičatost;
+(iv) v L⁴: √n((X̄ₙ, Sₙ²) − (μ, σ²)) →ᴰ N₂(0, Σ), Σ = [[σ², σ³γ₁], [σ³γ₁, σ⁴(γ₂ − 1)]], γ₁ = šikmost.
+Rozptyl Sₙ² asymptoticky závisí na špičatosti; X̄ₙ a Sₙ² jsou asymptoticky nezávislé při nulové šikmosti.
+
+#st-05 | ST | thm | 4 4 5 3 | Věta 1.3 (výběrový rozptyl za normality)
+Nechť Xᵢ ∼ N(μ, σ²). Pak
+(i) (n − 1)Sₙ²/σ² ∼ χ²_{n−1};
+(ii) X̄ₙ a Sₙ² jsou nezávislé (pro každé konečné n > 1).
+(Normální γ₂ = 3: tvrzení (i) je v souladu s Větou 1.2(iii), σ⁴(γ₂ − 1) = 2σ⁴.)
+
+#st-06 | ST | thm | 4 5 5 4 | Věty 1.4 a 1.5 (T statistika)
+T = √n (X̄ₙ − μ)/Sₙ.
+Věta 1.4: pro libovolné rozdělení s konečným rozptylem T →ᴰ N(0, 1).
+Věta 1.5: pro výběr z N(μ, σ²) je přesně T ∼ t_{n−1}.
+(t_{n−1} → N(0, 1) pro n → ∞.)
+
+#st-07 | ST | thm | 3 4 4 2 | Věta 1.6 (F statistika)
+X₁, …, Xₙ z N(μ_X, σ_X²) a Y₁, …, Yₘ z N(μ_Y, σ_Y²), vektory nezávislé. Pak
+(S_X²/σ_X²) / (S_Y²/σ_Y²) ∼ F_{n−1, m−1}.
+
+#st-08 | ST | def | 3 4 4 3 | Uspořádaný výběr, pořadí
+Spojité rozdělení, n ≥ 2 (P[Xᵢ = Xⱼ] = 0). X₍₁₎ < ⋯ < X₍ₙ₎: X₍ₖ₎ je k-tá pořádková statistika (X₍₁₎ minimum, X₍ₙ₎ maximum).
+Pořadí Rᵢ: Xᵢ = X₍Rᵢ₎; Rᵢ = Σⱼ I_{[0,∞)}(Xᵢ − Xⱼ).
+Hodnoty X₁, …, Xₙ jsou jednoznačně určeny pořádkovými statistikami a pořadími; X₍ₖ₎ ani Rᵢ nejsou nezávislé.
+
+#st-09 | ST | thm | 3 4 4 3 | Věty 1.7–1.9 (rozdělení pořádkových statistik)
+1.7: sdružená hustota (X₍₁₎, …, X₍ₙ₎) je n! f(y₁)⋯f(yₙ) pro y₁ < ⋯ < yₙ, jinak 0.
+1.8: P(X₍ₖ₎ ≤ x) = Σ_{i=k}^n (n choose i) F(x)ⁱ(1 − F(x))^{n−i} = (1/B(k, n − k + 1)) ∫₀^{F(x)} t^{k−1}(1 − t)^{n−k} dt.
+1.9: hustota f₍ₖ₎(x) = n (n−1 choose k−1) f(x) F(x)^{k−1} (1 − F(x))^{n−k}.
+(Oprava: ve skriptu index sumy j místo i.)
+
+#st-10 | ST | brg | 3 4 4 3 | Pořádkové statistiky a rozdělení Beta
+? Jaké rozdělení má k-tá pořádková statistika z R(0, 1) a jak to souvisí s Kalkulem 2?
+X₍ₖ₎ ∼ B(k, n − k + 1): E X₍ₖ₎ = k/(n + 1), var X₍ₖ₎ = k(n − k + 1)/((n + 2)(n + 1)²).
+Pro obecné spojité F (ryze rostoucí): X₍ₖ₎ má stejné rozdělení jako F⁻¹(Z), Z ∼ B(k, n − k + 1).
+Normalizační konstanta je funkce Beta B(k, n − k + 1) = Γ(k)Γ(n − k + 1)/Γ(n + 1) z Kalkulu 2 (V3.31).
+
+#st-11 | ST | thm | 2 3 4 2 | Věty 1.10 a 1.11 (rozdělení pořadí)
+1.10: (R₁, …, Rₙ) nabývá všech n! permutací, každé s pravděpodobností 1/n!.
+1.11: P[Rᵢ = k] = 1/n; P[Rᵢ = k, Rⱼ = m] = 1/(n(n−1)) (i ≠ j, k ≠ m);
+E Rᵢ = (n + 1)/2, var Rᵢ = (n² − 1)/12, cov(Rᵢ, Rⱼ) = −(n + 1)/12.
+
+#st-12 | ST | def | 4 5 5 4 | Odhad, nestrannost, konzistence
+Def 2.1: odhad θ_X = libovolná měřitelná funkce dat θ̂ₙ = Tₙ(X).
+Def 2.2: nestranný, je-li E θ̂ₙ = θ_X pro každé n; konzistentní, je-li θ̂ₙ →ᴾ θ_X.
+Nestrannost nezaručuje přibližování k θ_X; konzistence nic neříká o konečném n. Konzistentní, ale vychýlené odhady se běžně používají; nekonzistentní jsou nevhodné.
+
+#st-13 | ST | tf | 3 4 4 2 | Odhad X₁
+? X₁ je nestranný i konzistentní odhad E Xᵢ.
+! N
+Je nestranný (E X₁ = μ), ale není konzistentní – jeho rozdělení se s n nemění. Konzistentní i nestranný je X̄ₙ.
+
+#st-14 | ST | brk | 2 3 4 2 | Absurdní nestranný odhad
+? Proč nestrannost sama o sobě nestačí? (Po(λ), n = 1, odhad e^{−2λ})
+Jediný nestranný odhad e^{−2λ_X} z jednoho pozorování je θ̂ = (−1)^{X₁}, který nabývá jen hodnot ±1 – nikdy nepadne do (0, 1), kde e^{−2λ} leží.
+Podobně θ̂ₙ = 21.5 pro n ≤ 10¹⁰ a X̄ₙ jinak je konzistentní – konzistence nic neříká o konečném n.
+
+#st-15 | ST | def | 4 5 5 4 | Vychýlení a MSE, Věta 2.1
+Def 2.3: vychýlení = E(θ̂ₙ − θ_X).
+Def 2.4: MSE(θ̂ₙ) = E(θ̂ₙ − θ_X)^{⊗2} = var θ̂ₙ + [E(θ̂ₙ − θ_X)]^{⊗2} (rozptyl + vychýlení²).
+Věta 2.1: E θ̂ₙ → θ_X a var θ̂ₙ → 0 ⇒ θ̂ₙ je konzistentní.
+
+#st-16 | ST | tf | 3 4 4 4 | Nestranný = nejmenší MSE?
+? Za normality je MSE(Sₙ²) < MSE(σ̂ₙ²).
+! N
+Naopak: MSE(Sₙ²) > MSE(σ̂ₙ²). Malé vychýlení se vyplatí za menší rozptyl (bias–variance trade-off).
+
+#st-17 | ST | def | 4 5 5 4 | Intervalový odhad
+Def 2.5: B = Bₙ(X) je intervalový odhad θ_X o spolehlivosti 1 − α, je-li P[B ∋ θ_X] = 1 − α; přibližný (asymptotický), je-li P[B ∋ θ_X] → 1 − α.
+Interval je náhodný, parametr pevný. Oboustranný (C_L, C_U) obvykle s P[θ_X < C_L] = P[θ_X > C_U] = α/2; jednostranné (C_L, ∞), (−∞, C_U).
+Je-li ψ rostoucí, (ψ(C_L), ψ(C_U)) je interval pro ψ(θ_X).
+
+#st-18 | ST | def | 4 5 5 3 | Konstrukce intervalu přes pivotální statistiku
+1. Najdi φ(x, θ) prostou v θ tak, že Zₙ = φ(X, θ_X) má známé rozdělení F_Z (aspoň asymptoticky), nezávislé na θ_X a dalších neznámých parametrech – pivotální statistika; c_α = F_Z⁻¹(α).
+2. Invertuj: φ̄(x, ·) s φ(x, φ̄(x, z)) = z.
+3. P[c_{α/2} < Zₙ < c_{1−α/2}] = 1 − α ⇒ P[φ̄(X, c_{α/2}) < θ_X < φ̄(X, c_{1−α/2})] = 1 − α (φ̄ rostoucí v z).
+
+#st-19 | ST | thm | 4 4 5 4 | Intervaly pro střední hodnotu
+Normální, σ² známé: X̄ₙ ∓ (σ/√n) u_{1−α/2}; jednostranné s u_{1−α}.
+Normální, σ² neznámé: X̄ₙ ∓ (Sₙ/√n) t_{n−1}(1 − α/2) – přesně 1 − α.
+Libovolné rozdělení s konečným rozptylem: tentýž interval má pokrytí → 1 − α (Věta 1.4, t_{n−1}(α) → u_α).
+Rozsah pro délku ≤ d (σ známé): n ≥ 4u²_{1−α/2} σ²/d².
+
+#st-20 | ST | thm | 3 4 5 3 | Interval pro parametr alternativního rozdělení
+Alt(p): p̂ₙ = X̄ₙ, √n(p̂ₙ − p_X) →ᴰ N(0, p_X(1 − p_X)).
+Slutsky (√(p̂ₙ(1 − p̂ₙ)) →ᴾ √(p_X(1 − p_X))) ⇒ √n (p̂ₙ − p_X)/√(p̂ₙ(1 − p̂ₙ)) →ᴰ N(0, 1).
+Interval: p̂ₙ ∓ √(p̂ₙ(1 − p̂ₙ)/n) u_{1−α/2}, pokrytí → 1 − α.
+
+#st-21 | ST | thm | 3 4 5 3 | Interval pro rozptyl a směrodatnou odchylku (normální)
+Pivot (n − 1)Sₙ²/σ_X² ∼ χ²_{n−1}:
+σ_X² ∈ ((n − 1)Sₙ²/χ²_{n−1}(1 − α/2), (n − 1)Sₙ²/χ²_{n−1}(α/2)) s pravděpodobností přesně 1 − α.
+Pro σ_X odmocnina krajních bodů (odmocnina je rostoucí).
+
+#st-22 | ST | def | 4 5 5 4 | Empirická distribuční funkce a Věta 3.1
+F̂ₙ(u) = (1/n) Σ I_{(−∞, u]}(Xᵢ) – neklesající, zprava spojitá, po částech konstantní, skoky v pozorováních.
+Věta 3.1: (i) nF̂ₙ(u) ∼ Bi(n, F_X(u)); (ii) E F̂ₙ(u) = F_X(u), var F̂ₙ(u) = F_X(u)(1 − F_X(u))/n;
+(iii) F̂ₙ(u) →ᴾ F_X(u); (iv) √n(F̂ₙ(u) − F_X(u)) →ᴰ N(0, F_X(u)(1 − F_X(u)));
+(v) sup_u |F̂ₙ(u) − F_X(u)| →ᴾ 0 (stejnoměrná konzistence).
+
+#st-23 | ST | brg | 4 4 4 4 | Empirické odhady jako LS integrál
+? Proč je X̄ₙ „empirickým odhadem“ střední hodnoty a jak to souvisí s Lebesgue–Stieltjesovým integrálem?
+E Xᵢ = ∫ x dF_X(x) (LS integrál z Kalkulu 2). Dosadíme F̂ₙ místo F_X: ∫ x dF̂ₙ(x) = (1/n) Σ ∫ x d I_{[Xᵢ,∞)}(x) = (1/n) Σ Xᵢ, protože I_{[Xᵢ,∞)} je distribuční funkce bodové míry v Xᵢ (skok 1 v Xᵢ, Fakt 3.23(ii)).
+Obecně θ̂ₙ = t(F̂ₙ) (plug-in): E h(X) ↦ (1/n)Σ h(Xᵢ), rozptyl ↦ σ̂ₙ², kvantil ↦ výběrový kvantil.
+
+#st-24 | ST | def | 3 4 4 4 | Empirické momenty, šikmost, špičatost
+Necentrální: μ̂′ₖ = (1/n) Σ Xᵢᵏ (nestranné, konzistentní). Centrální: μ̂ₖ = (1/n) Σ (Xᵢ − X̄ₙ)ᵏ (konzistentní, obecně ne nestranné).
+Empirický rozptyl σ̂ₙ² = (1/n)Σ(Xᵢ − X̄ₙ)²; Sₙ² = n/(n − 1) σ̂ₙ².
+Šikmost γ̂₁ = μ̂₃/(σ̂ₙ²)^{3/2}, špičatost γ̂₂ = μ̂₄/σ̂ₙ⁴ (konzistentní dle věty o spojité transformaci).
+
+#st-25 | ST | def | 3 4 4 4 | Výběrový kvantil
+F⁻¹_X(α) = inf{x : F_X(x) ≥ α}, u_X(α) = F⁻¹_X(α).
+Def 3.2: k_α = αn, je-li αn celé, jinak [αn] + 1; û_n(α) = X₍k_α₎.
+Medián: X₍(n+1)/2₎ pro n liché, X₍n/2₎ pro n sudé.
+Aspoň nα pozorování je ≤ û_n(α) a aspoň n(1 − α) je ≥ û_n(α). (Existuje aspoň 10 různých definic.)
+
+#st-26 | ST | thm | 4 4 5 5 | Věta 3.2 (asymptotika výběrového kvantilu)
+Nechť α ∈ (0, 1), spojité rozdělení se spojitou F⁻¹_X a hustotou f_X spojitou a nenulovou v okolí u_X(α). Pak
+(i) û_n(α) je konzistentní odhad u_X(α);
+(ii) √n(û_n(α) − u_X(α)) →ᴰ N(0, V(α)), V(α) = α(1 − α)/f_X²(u_X(α)).
+V(α) se špatně odhaduje (chybí spolehlivý odhad hustoty).
+Lemma 3.3: Zᵢ ∼ Exp(1), U = Σ_{i≤k} Zᵢ, V = Σ_{i=k+1}^{n+1} Zᵢ ⇒ U/(U + V) ∼ B(k, n − k + 1).
+
+#st-27 | ST | brg | 3 3 4 5 | Kvantil a Value at Risk
+? Proč je odhad VaR na 1 % historickou simulací nepřesný, podle Věty 3.2?
+VaR je kvantil u_X(α). Asymptotický rozptyl α(1 − α)/(n f²(u_X(α))) je v chvostu velký, protože hustota f(u_X(α)) je tam malá. Pro α = 0.01 je navíc α(1 − α) malé, ale f² klesá rychleji – extrémní kvantily potřebují velmi mnoho dat.
+
+#st-28 | ST | def | 3 5 4 5 | Výběrová kovarianční matice a korelační koeficient
+Pro k-rozměrné Xᵢ: X̄ₙ = (1/n)Σ Xᵢ, Σ̂ₙ = 1/(n − 1) Σ (Xᵢ − X̄ₙ)^{⊗2}.
+T3.4: E|Xᵢⱼ| < ∞ ⇒ E X̄ₙ = μ, X̄ₙ →ᴾ μ; var Xᵢⱼ < ∞ ⇒ E Σ̂ₙ = Σ, Σ̂ₙ →ᴾ Σ. Σ̂ₙ je pozitivně semidefinitní.
+Def 3.3: ρ̂ⱼₘ = Sⱼₘ/(SⱼSₘ) = Σ(Xᵢⱼ − X̄ⱼ)(Xᵢₘ − X̄ₘ)/√(Σ(Xᵢⱼ − X̄ⱼ)² Σ(Xᵢₘ − X̄ₘ)²); −1 ≤ ρ̂ ≤ 1, konzistentní, ne nestranný.
+
+#st-29 | ST | def | 3 4 5 3 | Momentová metoda
+Parametrický model f(x; θ), θ ∈ Θ ⊆ ℝᵈ. d = 1: E Xᵢ = g(θ_X), g ryze monotónní ⇒ θ̂ₙ = g⁻¹(X̄ₙ).
+g⁻¹ spojitá ⇒ konzistentní; g⁻¹ se spojitou derivací ⇒ asymptoticky normální (Δ-metoda), rozptyl odhadneme V(θ̂ₙ).
+d = 2: řešíme (E Xᵢ, var Xᵢ) = g(θ) a dosadíme (X̄ₙ, Sₙ²) (pro asymptotiku potřeba E Xᵢ⁴ < ∞).
+Příklady: Po(λ): X̄ₙ; Geo(p): 1/(1 + X̄ₙ); R(0, θ): 2X̄ₙ; Γ(a, p): â = X̄ₙ/Sₙ², p̂ = X̄ₙ²/Sₙ²; R(θ₁, θ₂): X̄ₙ ∓ √(3Sₙ²).
+
+#st-30 | ST | def | 5 5 5 5 | Věrohodnost a maximálně věrohodný odhad
+Identifikovatelnost: θ₁ ≠ θ₂ ⇒ f(x|θ₁) ≠ f(x|θ₂).
+Def 3.4: Lₙ(θ) = ∏ f(Xᵢ|θ) (věrohodnost), θ̂ₙ = argmax_{θ∈Θ} Lₙ(θ) (MLE), ℓₙ(θ) = log Lₙ(θ) = Σ log f(Xᵢ|θ) (logaritmická věrohodnost; stejný argmax).
+Tvrzení 3.5: pro každé θ ≠ θ_X je P[ℓₙ(θ_X) > ℓₙ(θ)] → 1.
+
+#st-31 | ST | def | 5 5 5 4 | Skóre a Fisherova informace
+Def 3.5: skórová funkce U(θ|Xᵢ) = ∂/∂θ log f(Xᵢ|θ); skórová statistika Uₙ(θ|X) = Σ U(θ|Xᵢ).
+I(θ|Xᵢ) = −∂²/∂θ∂θᵀ log f(Xᵢ|θ); pozorovaná informace Iₙ(θ|X) = (1/n) Σ I(θ|Xᵢ); Fisherova informace I(θ) = E I(θ|Xᵢ).
+Věrohodnostní rovnice: Uₙ(θ̂ₙ|X) = 0. Iₙ(θ̂ₙ|X) > 0 ⇒ lokální maximum; Iₙ(θ|X) > 0 pro všechna θ ⇒ konkávní ℓₙ, globální maximum.
+
+#st-32 | ST | def | 3 4 5 3 | Podmínky regularity R1–R6 pro MLE
+R1: počet parametrů d je konstantní.
+R2: nosič S_θ = {x : f(x|θ) > 0} nezávisí na θ.
+R3: Θ je otevřená.
+R4: informační matice je konečná a pozitivně definitní v okolí θ_X.
+R5: f(x|θ) je aspoň dvakrát spojitě diferencovatelná v θ.
+R6: lze zaměnit derivaci a integrál, ∂/∂θ ∫ h(x, θ) dμ = ∫ ∂h/∂θ dμ, pro h = f(x|θ) a ∂f/∂θ.
+Z R6: ∫ ∂f/∂θ dμ = ∫ ∂²f/∂θ∂θᵀ dμ = 0.
+
+#st-33 | ST | tf | 3 4 4 3 | R2 a rovnoměrné rozdělení
+? Pro R(0, θ) je MLE asymptoticky normální.
+! N
+Nosič (0, θ) závisí na θ – podmínka R2 selhává. MLE je X₍ₙ₎ a konverguje rychlostí n, ne √n, a nemá normální limitu.
+
+#st-34 | ST | thm | 4 4 5 3 | Věty 3.6 a 3.7 (konzistence MLE, vlastnosti skóre)
+Za R1–R6:
+3.6: existuje posloupnost řešení θ̂ₙ věrohodnostní rovnice s θ̂ₙ →ᴾ θ_X. (Je-li ℓₙ ryze konkávní, je řešení jediné; jinak může být více řešení a jen to nejbližší θ_X je konzistentní.)
+3.7: (i) E U(θ_X|Xᵢ) = 0, var U(θ_X|Xᵢ) = I(θ_X); (ii) (1/√n) Uₙ(θ_X|X) →ᴰ N_d(0, I(θ_X)).
+Fisherovu informaci lze tedy počítat jako −E druhé derivace, nebo jako rozptyl skóre.
+
+#st-35 | ST | thm | 5 5 5 5 | Věta 3.8 (asymptotická normalita MLE)
+Za R1–R6 je pro MLE θ̂ₙ:
+√n(θ̂ₙ − θ_X) →ᴰ N_d(0, I⁻¹(θ_X)).
+Čím větší informace, tím přesnější odhad; asymptotický rozptyl je optimální – jiné odhady (např. momentové) nemohou mít menší.
+
+#st-36 | ST | thm | 4 4 5 4 | Věty 3.9 a 3.10 (věrohodnostní poměr, transformace MLE)
+3.9: 2(ℓₙ(θ̂ₙ) − ℓₙ(θ_X)) →ᴰ χ²_d.
+3.10: q: Θ → ℝᵏ spojitě diferencovatelná, ν_X = q(θ_X), D(θ) = ∂q/∂θ. Pak ν̂ₙ = q(θ̂ₙ) je MLE ν_X a
+√n(ν̂ₙ − ν_X) →ᴰ N_k(0, D(θ_X) I⁻¹(θ_X) D(θ_X)ᵀ) (invariance MLE + Δ-metoda).
+
+#st-37 | ST | thm | 3 3 5 3 | Příklady MLE
+Exp(λ): λ̂ = 1/X̄ₙ. Alt(p): p̂ = X̄ₙ. N(μ, σ²): μ̂ = X̄ₙ, σ̂² = (1/n)Σ(Xᵢ − X̄ₙ)² (vychýlený!).
+Γ(a, p): p̂ řeší log p̂ − Γ′(p̂)/Γ(p̂) = log(X̄ₙ / (∏Xᵢ)^{1/n}), â = p̂/X̄ₙ.
+f(x|θ) = θ(1 − x)^{θ−1} na (0, 1): θ̂ = −((1/n)Σ log(1 − Xᵢ))⁻¹, I(θ) = 1/θ², √n(θ̂ₙ − θ) →ᴰ N(0, θ²).
+
+#st-38 | ST | bld | 5 5 5 5 | Stavba asymptotické teorie MLE
+? Jak na sebe navazují výsledky o MLE od věrohodnosti k testům?
+1. Lₙ, ℓₙ; Tvrzení 3.5: ℓₙ(θ_X) > ℓₙ(θ) s pravděpodobností → 1 (Jensen/KL).
+2. Regularita R1–R6 (R6 = derivace pod integrálem) ⇒ E U = 0, var U = I (V3.7).
+3. CLT pro skóre: Uₙ/√n →ᴰ N(0, I).
+4. Taylor ℓₙ′ kolem θ_X ⇒ konzistence (V3.6) a √n(θ̂ₙ − θ_X) →ᴰ N(0, I⁻¹) (V3.8).
+5. Taylor 2. řádu ⇒ 2(ℓₙ(θ̂ₙ) − ℓₙ(θ_X)) →ᴰ χ²_d (V3.9); Δ-metoda ⇒ V3.10.
+6. Tři asymptotické testy: věrohodnostní poměr, Wald, Rao (V4.3, V4.5).
